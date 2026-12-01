@@ -148,6 +148,11 @@ more hyperparameters are provided, the function will complete the grid with the 
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">some_sp</span> <span class="op">&lt;-</span> <span class="va">some_sp</span><span class="op">[</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/dimensions.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">some_sp</span><span class="op">)</span>, <span class="fl">200</span><span class="op">)</span><span class="op">)</span>, <span class="op">]</span></span></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Neural networks need predictors on a similar scale</span></span></span>
+<span class="r-in"><span><span class="kw">for</span> <span class="op">(</span><span class="va">v</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"bio12"</span>, <span class="st">"elevation"</span>, <span class="st">"sand"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
+<span class="r-in"><span>  <span class="va">some_sp</span> <span class="op">&lt;-</span> <span class="fu"><a href="adm_transform.html">adm_transform</a></span><span class="op">(</span><span class="va">some_sp</span>, variable <span class="op">=</span> <span class="va">v</span>, method <span class="op">=</span> <span class="st">"zscore"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span></span></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Create a grid</span></span></span>
 <span class="r-in"><span><span class="va">net_grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">8</span><span class="op">)</span>,</span></span>
@@ -159,7 +164,7 @@ more hyperparameters are provided, the function will complete the grid with the 
 <span class="r-in"><span><span class="va">tuned_net</span> <span class="op">&lt;-</span> <span class="fu">tune_abund_net</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  data <span class="op">=</span> <span class="va">some_sp</span>,</span></span>
 <span class="r-in"><span>  response <span class="op">=</span> <span class="st">"ind_ha"</span>,</span></span>
-<span class="r-in"><span>  predictors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"bio12"</span>, <span class="st">"elevation"</span>, <span class="st">"sand"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  predictors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"bio12_zscore"</span>, <span class="st">"elevation_zscore"</span>, <span class="st">"sand_zscore"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  predictors_f <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"eco"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  partition <span class="op">=</span> <span class="st">".part1"</span>,</span></span>
 <span class="r-in"><span>  predict_part <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
@@ -172,13 +177,125 @@ more hyperparameters are provided, the function will complete the grid with the 
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Fitting the best model...</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Formula used for model fitting:</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ind_ha ~ bio12 + elevation + sand + eco</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ind_ha ~ bio12_zscore + elevation_zscore + sand_zscore + eco</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Replica number: 1/1</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> -- Partition number 1/3</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in col[[i, exact = exact]]:</span> subscript out of bounds</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> -- Partition number 2/3</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> -- Partition number 3/3</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> The best model was achieved with: </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  size = 8 and decay = 0.1</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">tuned_net</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'tuned_net' not found</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $model</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> a 28-8-1 network with 241 weights</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> inputs: bio12_zscore elevation_zscore sand_zscore ecoAD ecoAMF ecoAPAF ecoBMDF ecoBY ecoC ecoCADP ecoCAP ecoCDF ecoCM ecoDC ecoE ecoHC ecoHM ecoHP ecoLM ecoP ecoPFS ecoPS ecoSABM ecoSAS ecoSAY ecoSCMS ecoSDMCF ecoUS </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> output(s): ind_ha </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> options were - linear output units  decay=0.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $predictors</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 6</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   model response c1           c2               c3          f    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> net   ind_ha   bio12_zscore elevation_zscore sand_zscore eco  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $performance</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 13</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> net       29.7   4.46           0.329        0.021<span style="text-decoration: underline;">5</span>          0.301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 7 more variables: corr_pear_sd &lt;dbl&gt;, inter_mean &lt;dbl&gt;, inter_sd &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   slope_mean &lt;dbl&gt;, slope_sd &lt;dbl&gt;, pdisp_mean &lt;dbl&gt;, pdisp_sd &lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $performance_part</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 3 × 9</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   replica partition model   mae corr_spear corr_pear inter slope pdisp</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 1       1         net    27.2      0.353     0.218  20.4 0.186 1.18 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> 1       2         net    27.0      0.319     0.399  11.1 0.608 0.656</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> 1       3         net    34.9      0.314     0.285  24.1 0.325 0.878</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $predicted_part</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 200 × 4</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    replica partition observed predicted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 1       1             10       65.2 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 1       1             10        3.62</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 1       1             10       21.2 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 1       1             15       37.6 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 1       1             13.3     32.9 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 1       1             40       34.3 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 1       1             10       15.1 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 1       1             80       39.1 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 1       1             30       37.0 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 1       1             30       36.2 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 190 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$plataform</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "aarch64-apple-darwin23"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$R_version</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "R version 4.6.1 (2026-06-24)"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$run_date</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-01 11:13:20 PST"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$formula</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ind_ha ~ bio12_zscore + elevation_zscore + sand_zscore + eco</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x797232c970&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$hyperparameters</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$hyperparameters$size</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$hyperparameters$decay</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$hyperparameters$rang</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$hyperparameters$maxit</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$hyperparameters$reltol</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1e-05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$hyperparameters$linout</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$hyperparameters$trace</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$source_function</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "tune_abund_net"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $optimal_combination</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   comb_id size decay model mae_mean  mae_sd corr_spear_mean corr_spear_sd</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  comb_4    8   0.1   net 25.78766 1.15497       0.3490316    0.06087636</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   corr_pear_mean corr_pear_sd inter_mean inter_sd slope_mean  slope_sd</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4      0.3645828    0.2203709   12.58486 9.749188  0.5335227 0.4183934</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   pdisp_mean  pdisp_sd</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.7688055 0.2678892</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $all_combinations</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   comb_id size decay model mae_mean     mae_sd corr_spear_mean corr_spear_sd</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  comb_1    4   0.0   net 28.47117  3.1925422       0.3954511    0.02147957</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  comb_2    8   0.0   net 59.19043 51.0681898       0.3619892    0.01549031</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  comb_3    4   0.1   net 23.57883  0.9898981       0.4721507    0.02813892</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  comb_4    8   0.1   net 25.78766  1.1549697       0.3490316    0.06087636</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   corr_pear_mean corr_pear_sd inter_mean  inter_sd slope_mean  slope_sd</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1      0.2542656   0.06940363   17.67904  5.517736  0.4053535 0.2764742</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      0.2130907   0.26361121   19.32295 11.429385  0.3482075 0.5685610</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3      0.3242116   0.08681485   10.84997  8.592003  0.6847432 0.4300323</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4      0.3645828   0.22037085   12.58486  9.749188  0.5335227 0.4183934</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   pdisp_mean  pdisp_sd</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  1.0190067 0.8620308</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  6.8222811 9.5982850</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.6072300 0.3278349</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.7688055 0.2678892</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

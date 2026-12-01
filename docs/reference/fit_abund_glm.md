@@ -270,23 +270,23 @@ glm_1
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:39:14 PDT"
+#> [1] "2026-12-01 11:11:52 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12 + elevation + sand + eco
-#> <environment: 0x6fb4f8d28>
+#> <environment: 0x7973d8c5b8>
 #> 
 #> $metadata$sigma.formula
 #> ~1
-#> <environment: 0x6fb4f8d28>
+#> <environment: 0x7973d8c5b8>
 #> 
 #> $metadata$nu.formula
 #> ~1
-#> <environment: 0x6fb4f8d28>
+#> <environment: 0x7973d8c5b8>
 #> 
 #> $metadata$tau.formula
 #> ~1
-#> <environment: 0x6fb4f8d28>
+#> <environment: 0x7973d8c5b8>
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$distribution
@@ -449,25 +449,25 @@ glm_2
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:39:14 PDT"
+#> [1] "2026-12-01 11:11:52 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12 + elevation + sand + eco + I(bio12^2) + I(elevation^2) + 
 #>     I(sand^2) + bio12:elevation + bio12:sand + bio12:eco + elevation:sand + 
 #>     eco:elevation + eco:sand
-#> <environment: 0x6d427e3c0>
+#> <environment: 0x7964bbeba0>
 #> 
 #> $metadata$sigma.formula
 #> ~1
-#> <environment: 0x6d427e3c0>
+#> <environment: 0x7964bbeba0>
 #> 
 #> $metadata$nu.formula
 #> ~1
-#> <environment: 0x6d427e3c0>
+#> <environment: 0x7964bbeba0>
 #> 
 #> $metadata$tau.formula
 #> ~1
-#> <environment: 0x6d427e3c0>
+#> <environment: 0x7964bbeba0>
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$distribution
@@ -700,7 +700,7 @@ glm_3
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:39:14 PDT"
+#> [1] "2026-12-01 11:11:52 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12 + elevation + sand + eco + I(bio12^2) + I(elevation^2) + 
@@ -708,19 +708,19 @@ glm_3
 #>     bio12:sand + bio12:eco + elevation:sand + eco:elevation + 
 #>     eco:sand + bio12:elevation:sand + bio12:eco:elevation + bio12:eco:sand + 
 #>     eco:elevation:sand
-#> <environment: 0x6df1cc2a8>
+#> <environment: 0x79716592d8>
 #> 
 #> $metadata$sigma.formula
 #> ~1
-#> <environment: 0x6df1cc2a8>
+#> <environment: 0x79716592d8>
 #> 
 #> $metadata$nu.formula
 #> ~1
-#> <environment: 0x6df1cc2a8>
+#> <environment: 0x79716592d8>
 #> 
 #> $metadata$tau.formula
 #> ~1
-#> <environment: 0x6df1cc2a8>
+#> <environment: 0x79716592d8>
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$distribution
@@ -839,23 +839,23 @@ glm_4
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:39:14 PDT"
+#> [1] "2026-12-01 11:11:52 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12 + elevation + sand + eco
-#> <environment: 0x6f4948a50>
+#> <environment: 0x79778bf230>
 #> 
 #> $metadata$sigma.formula
 #> ind_ha ~ bio12 + elevation + sand
-#> <environment: 0x6f4948a50>
+#> <environment: 0x79778bf230>
 #> 
 #> $metadata$nu.formula
 #> ~1
-#> <environment: 0x6df7ca158>
+#> <environment: 0x79732400b0>
 #> 
 #> $metadata$tau.formula
 #> ~1
-#> <environment: 0x6df7ca158>
+#> <environment: 0x79732400b0>
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$distribution

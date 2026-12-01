@@ -162,8 +162,8 @@ mraf
 #>                      Number of trees: 500
 #> No. of variables tried at each split: 3
 #> 
-#>           Mean of squared residuals: 1313.612
-#>                     % Var explained: 4.09
+#>           Mean of squared residuals: 1283.194
+#>                     % Var explained: 6.31
 #> 
 #> $predictors
 #> # A tibble: 1 × 6
@@ -175,7 +175,7 @@ mraf
 #> # A tibble: 1 × 13
 #>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean
 #>   <chr>    <dbl>  <dbl>           <dbl>         <dbl>          <dbl>
-#> 1 raf       23.1   1.06           0.415        0.0614          0.310
+#> 1 raf       22.5   1.20           0.463        0.0606          0.342
 #> # ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,
 #> #   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>
 #> 
@@ -183,24 +183,24 @@ mraf
 #> # A tibble: 3 × 9
 #>   replica partition model   mae corr_spear corr_pear inter slope pdisp
 #>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl> <dbl> <dbl>
-#> 1 1       1         raf    22.6      0.395     0.356  9.88 0.570 0.624
-#> 2 1       2         raf    22.4      0.366     0.173 18.7  0.294 0.591
-#> 3 1       3         raf    24.3      0.484     0.401  5.66 0.879 0.456
+#> 1 1       1         raf    21.6      0.465     0.392  7.11 0.674 0.582
+#> 2 1       2         raf    21.9      0.402     0.207 17.3  0.341 0.608
+#> 3 1       3         raf    23.8      0.523     0.427  3.91 0.952 0.448
 #> 
 #> $predicted_part
 #> # A tibble: 562 × 4
 #>    replica partition observed predicted
 #>    <chr>   <chr>        <dbl>     <dbl>
-#>  1 1       1             13.3      14.5
-#>  2 1       1             20        13.8
-#>  3 1       1             10        14.2
-#>  4 1       1             23.3      12.9
-#>  5 1       1             10        37.9
-#>  6 1       1             10        41.5
-#>  7 1       1             20        13.9
-#>  8 1       1             10        10.3
-#>  9 1       1             15        11.6
-#> 10 1       1             10        12.1
+#>  1 1       1             13.3     12.6 
+#>  2 1       1             20       13.9 
+#>  3 1       1             10       12.4 
+#>  4 1       1             23.3     13.1 
+#>  5 1       1             10       33.4 
+#>  6 1       1             10       36.8 
+#>  7 1       1             20       14.2 
+#>  8 1       1             10        9.69
+#>  9 1       1             15       12.1 
+#> 10 1       1             10       11.7 
 #> # ℹ 552 more rows
 #> 
 #> $metadata
@@ -211,11 +211,11 @@ mraf
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:39:17 PDT"
+#> [1] "2026-12-01 11:11:54 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12 + elevation + sand + eco
-#> <environment: 0x6de738938>
+#> <environment: 0x7984510628>
 #> 
 #> $metadata$importance
 #> [1] FALSE

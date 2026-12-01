@@ -51,7 +51,9 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-0-5-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-5-0"></a></h3>
-<ul><li>
+<ul><li>The <code>fit_abund_net</code> and <code>tune_abund_net</code> examples now scale the predictors; with unscaled data the networks often predicted a constant value, which made the <code>tune_abund_net</code> example fail at random.</li>
+<li>The <code>tune_abund_*</code> functions now give an informative error, instead of <code>subscript out of bounds</code>, when no hyper-parameter combination can be selected because the performance metrics are <code>NA</code>.</li>
+<li>
 <code>fit_abund_qrf</code> now works when a partition is used; it was calling the internal result wrapper with an outdated argument order. Without a partition it now also returns <code>predictors</code> and <code>metadata</code>, as the other <code>fit_abund_*</code> functions do.</li>
 <li>
 <code>fit_abund_glm</code> and <code>fit_abund_gam</code> no longer fail when <code>hold_out_set</code> is used (<code>object 'train_set' not found</code>).</li>

@@ -165,22 +165,22 @@ tuned_svm <- tune_abund_svm(
 #> -- Partition number 2/3
 #> -- Partition number 3/3
 #> The best model was achieved with: 
-#>  sigma = automatic, kernel = rbfdot and C = 1
+#>  sigma = automatic, kernel = laplacedot and C = 0.5
 
 tuned_svm
 #> $model
 #> Support Vector Machine object of class "ksvm" 
 #> 
 #> SV type: eps-svr  (regression) 
-#>  parameter : epsilon = 0.1  cost C = 1 
+#>  parameter : epsilon = 0.1  cost C = 0.5 
 #> 
-#> Gaussian Radial Basis kernel function. 
-#>  Hyperparameter : sigma =  0.966088059640013 
+#> Laplace kernel function. 
+#>  Hyperparameter : sigma =  1.30609823837314 
 #> 
-#> Number of Support Vectors : 142 
+#> Number of Support Vectors : 162 
 #> 
-#> Objective Function Value : -74.7645 
-#> Training error : 0.722657 
+#> Objective Function Value : -37.828 
+#> Training error : 0.769517 
 #> 
 #> $predictors
 #> # A tibble: 1 × 6
@@ -192,32 +192,32 @@ tuned_svm
 #> # A tibble: 1 × 13
 #>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean
 #>   <chr>    <dbl>  <dbl>           <dbl>         <dbl>          <dbl>
-#> 1 svm       21.5   2.15           0.524         0.109          0.379
+#> 1 svm       21.2   1.97           0.529         0.220          0.370
 #> # ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,
 #> #   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>
 #> 
 #> $performance_part
 #> # A tibble: 3 × 9
-#>   replica partition model   mae corr_spear corr_pear inter slope pdisp
-#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl> <dbl> <dbl>
-#> 1 1       1         svm    19.0      0.510     0.408  7.71 0.877 0.465
-#> 2 1       2         svm    22.8      0.422     0.258 10.7  0.639 0.404
-#> 3 1       3         svm    22.7      0.640     0.472 -4.14 2.05  0.230
+#>   replica partition model   mae corr_spear corr_pear  inter slope pdisp
+#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl>  <dbl> <dbl> <dbl>
+#> 1 1       1         svm    19.0      0.513     0.404   3.78 1.16  0.348
+#> 2 1       2         svm    22.5      0.317     0.190  13.1  0.672 0.282
+#> 3 1       3         svm    22.2      0.756     0.516 -17.5  3.05  0.169
 #> 
 #> $predicted_part
 #> # A tibble: 200 × 4
 #>    replica partition observed predicted
 #>    <chr>   <chr>        <dbl>     <dbl>
-#>  1 1       1             10       11.3 
-#>  2 1       1             10        9.16
-#>  3 1       1             10       10.8 
-#>  4 1       1             15       22.5 
-#>  5 1       1             13.3     24.9 
-#>  6 1       1             40        6.65
-#>  7 1       1             10       19.2 
-#>  8 1       1             80       30.3 
-#>  9 1       1             30       28.5 
-#> 10 1       1             30       29.1 
+#>  1 1       1             10       15.3 
+#>  2 1       1             10        9.48
+#>  3 1       1             10       12.5 
+#>  4 1       1             15       24.7 
+#>  5 1       1             13.3     24.5 
+#>  6 1       1             40       16.2 
+#>  7 1       1             10       18.4 
+#>  8 1       1             80       25.6 
+#>  9 1       1             30       24.5 
+#> 10 1       1             30       25.3 
 #> # ℹ 190 more rows
 #> 
 #> $metadata
@@ -228,24 +228,24 @@ tuned_svm
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:40:38 PDT"
+#> [1] "2026-12-01 11:13:31 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12 + elevation + sand + eco
-#> <environment: 0x6dfc72bd8>
+#> <environment: 0x798a7b07e8>
 #> 
 #> $metadata$type
 #> [1] "eps-svr"
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$kernel
-#> [1] "rbfdot"
+#> [1] "laplacedot"
 #> 
 #> $metadata$hyperparameters$sigma
 #> [1] "automatic"
 #> 
 #> $metadata$hyperparameters$C
-#> [1] 1
+#> [1] 0.5
 #> 
 #> 
 #> $metadata$source_function
@@ -253,29 +253,29 @@ tuned_svm
 #> 
 #> 
 #> $optimal_combination
-#>   comb_id     sigma C kernel model mae_mean  mae_sd corr_spear_mean
-#> 2  comb_2 automatic 1 rbfdot   svm 20.79083 1.67909        0.570648
+#>   comb_id     sigma   C     kernel model mae_mean   mae_sd corr_spear_mean
+#> 3  comb_3 automatic 0.5 laplacedot   svm 21.24092 2.012474       0.5258672
 #>   corr_spear_sd corr_pear_mean corr_pear_sd inter_mean inter_sd slope_mean
-#> 2    0.08967876      0.4301277   0.05942366     1.3867  7.69838   1.433585
-#>    slope_sd pdisp_mean  pdisp_sd
-#> 2 0.7235752  0.3380812 0.1197406
+#> 3     0.2081234      0.3600149    0.1530703  0.6875918 14.63239   1.528023
+#>   slope_sd pdisp_mean   pdisp_sd
+#> 3 1.085488  0.2691323 0.08696532
 #> 
 #> $all_combinations
 #>   comb_id     sigma   C     kernel model mae_mean   mae_sd corr_spear_mean
-#> 1  comb_1 automatic 0.5     rbfdot   svm 20.76384 1.772161       0.5790594
-#> 2  comb_2 automatic 1.0     rbfdot   svm 20.79083 1.679090       0.5706480
-#> 3  comb_3 automatic 0.5 laplacedot   svm 20.92380 2.036223       0.5696354
-#> 4  comb_4 automatic 1.0 laplacedot   svm 20.75776 1.691549       0.5577426
-#>   corr_spear_sd corr_pear_mean corr_pear_sd inter_mean inter_sd slope_mean
-#> 1    0.10900659      0.4275871   0.05838918 -0.1943213 7.881332   1.516354
-#> 2    0.08967876      0.4301277   0.05942366  1.3866995 7.698380   1.433585
-#> 3    0.11434882      0.4099282   0.09958389 -2.6842485 9.821532   1.638330
-#> 4    0.04875718      0.4251820   0.05863243 -1.3603613 7.211581   1.458333
+#> 1  comb_1 automatic 0.5     rbfdot   svm 21.35822 1.946605       0.5102444
+#> 2  comb_2 automatic 1.0     rbfdot   svm 21.63836 2.232934       0.4998201
+#> 3  comb_3 automatic 0.5 laplacedot   svm 21.24092 2.012474       0.5258672
+#> 4  comb_4 automatic 1.0 laplacedot   svm 22.26435 2.813838       0.4693966
+#>   corr_spear_sd corr_pear_mean corr_pear_sd inter_mean  inter_sd slope_mean
+#> 1     0.2209590      0.3588111    0.1593231  2.1764145 14.120054   1.507546
+#> 2     0.1967557      0.3441281    0.1451426  4.9227835 11.015137   1.284440
+#> 3     0.2081234      0.3600149    0.1530703  0.6875918 14.632394   1.528023
+#> 4     0.1212534      0.3015869    0.1009871  3.4672785  9.523458   1.142490
 #>    slope_sd pdisp_mean   pdisp_sd
-#> 1 0.7558400  0.3167474 0.11366592
-#> 2 0.7235752  0.3380812 0.11974058
-#> 3 0.8674095  0.2765669 0.09023825
-#> 4 0.6163046  0.3177822 0.10653144
+#> 1 1.1868295  0.2816366 0.09791855
+#> 2 0.9708331  0.3150224 0.10747295
+#> 3 1.0854875  0.2691323 0.08696532
+#> 4 0.5512775  0.2889910 0.10016089
 #> 
 # }
 ```
