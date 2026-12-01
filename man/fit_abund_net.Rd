@@ -74,14 +74,19 @@ some_sp$ind_ha \%>\% hist()
 some_sp <-
   balance_dataset(some_sp, response = "ind_ha", absence_ratio = 0.2)
 
+# Neural networks need predictors on a similar scale
+for (v in c("bio12", "elevation", "sand")) {
+  some_sp <- adm_transform(some_sp, variable = v, method = "zscore")
+}
+
 # Fit a NET model
 mnet <- fit_abund_net(
   data = some_sp,
   response = "ind_ha",
-  predictors = c("bio12", "elevation", "sand"),
+  predictors = c("bio12_zscore", "elevation_zscore", "sand_zscore"),
   predictors_f = c("eco"),
   partition = ".part1",
-  size = 32,
+  size = 8,
   decay = 0.1,
   predict_part = TRUE
 )

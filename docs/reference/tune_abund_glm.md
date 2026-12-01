@@ -225,23 +225,23 @@ tuned_glm
 #> 
 #> Mu Coefficients:
 #> (Intercept)        bio12    elevation         sand        ecoAD       ecoAMF  
-#>   269.77547     -0.02078     -0.02851     -0.03579           NA   -185.41141  
+#>   2.192e+02    2.239e-03   -1.255e-02   -2.297e-02           NA   -2.014e+02  
 #>     ecoAPAF      ecoBMDF        ecoBY         ecoC      ecoCADP       ecoCAP  
-#>  -195.22335           NA           NA   -192.21362           NA           NA  
+#>  -1.985e+02           NA           NA   -1.861e+02           NA           NA  
 #>      ecoCDF        ecoCM        ecoDC         ecoE        ecoHC        ecoHM  
-#>          NA           NA   -210.22284           NA   -182.34000   -164.05490  
+#>          NA           NA   -1.896e+02           NA   -1.638e+02   -1.846e+02  
 #>       ecoHP        ecoLM         ecoP       ecoPFS        ecoPS      ecoSABM  
-#>          NA           NA           NA           NA           NA           NA  
+#>          NA           NA   -2.123e+02           NA           NA           NA  
 #>      ecoSAS       ecoSAY      ecoSCMS     ecoSDMCF        ecoUS  
-#>          NA   -177.13422           NA           NA           NA  
+#>          NA   -1.793e+02           NA           NA           NA  
 #> Sigma Coefficients:
 #> (Intercept)        bio12    elevation  
-#>   4.5414032   -0.0006673   -0.0008272  
+#>   4.4289983   -0.0005970   -0.0007912  
 #> 
-#>  Degrees of Freedom for the fit: 14 Residual Deg. of Freedom   136 
-#> Global Deviance:     1420.24 
-#>             AIC:     1448.24 
-#>             SBC:     1490.39 
+#>  Degrees of Freedom for the fit: 15 Residual Deg. of Freedom   135 
+#> Global Deviance:     1410.17 
+#>             AIC:     1440.17 
+#>             SBC:     1485.32 
 #> 
 #> $predictors
 #> # A tibble: 1 × 6
@@ -253,7 +253,7 @@ tuned_glm
 #> # A tibble: 1 × 13
 #>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean
 #>   <chr>    <dbl>  <dbl>           <dbl>         <dbl>          <dbl>
-#> 1 glm       25.2   4.50           0.201         0.132          0.255
+#> 1 glm       24.7   2.74           0.343         0.162          0.353
 #> # ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,
 #> #   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>
 #> 
@@ -261,24 +261,24 @@ tuned_glm
 #> # A tibble: 3 × 9
 #>   replica partition model   mae corr_spear corr_pear inter slope pdisp
 #>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl> <dbl> <dbl>
-#> 1 1       1         glm    26.4     0.185      0.119 23.2  0.181 0.658
-#> 2 1       2         glm    20.2     0.340      0.417  1.06 1.01  0.412
-#> 3 1       3         glm    29.0     0.0767     0.230  5.24 0.707 0.325
+#> 1 1       1         glm    21.9      0.493     0.449  10.8 0.928 0.484
+#> 2 1       2         glm    27.4      0.171     0.125  21.8 0.119 1.05 
+#> 3 1       3         glm    24.8      0.363     0.485 -23.8 1.88  0.257
 #> 
 #> $predicted_part
 #> # A tibble: 150 × 4
 #>    replica partition observed predicted
 #>    <chr>   <chr>        <dbl>     <dbl>
-#>  1 1       1             10        22.8
-#>  2 1       1             10        16.9
-#>  3 1       1             15        22.8
-#>  4 1       1             13.3      25.5
-#>  5 1       1             40        37.3
-#>  6 1       1             80        20.7
-#>  7 1       1             30        20.1
-#>  8 1       1             30        20.1
-#>  9 1       1             40        19.6
-#> 10 1       1             90        50.1
+#>  1 1       1             10        14.8
+#>  2 1       1             10        19.0
+#>  3 1       1             15        17.2
+#>  4 1       1             13.3      13.7
+#>  5 1       1             40        45.0
+#>  6 1       1             80        20.9
+#>  7 1       1             30        20.9
+#>  8 1       1             30        21.2
+#>  9 1       1             40        20.1
+#> 10 1       1             90        47.6
 #> # ℹ 140 more rows
 #> 
 #> $metadata
@@ -289,23 +289,23 @@ tuned_glm
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:40:26 PDT"
+#> [1] "2026-12-01 11:13:16 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12 + elevation + sand + eco
-#> <environment: 0x6f14ba1c8>
+#> <environment: 0x7972217150>
 #> 
 #> $metadata$sigma.formula
 #> ind_ha ~ bio12 + elevation
-#> <environment: 0x6f14ba1c8>
+#> <environment: 0x7972217150>
 #> 
 #> $metadata$nu.formula
 #> ind_ha ~ bio12 + elevation
-#> <environment: 0x6f14ba1c8>
+#> <environment: 0x7972217150>
 #> 
 #> $metadata$tau.formula
 #> ~1
-#> <environment: 0x6f47cf770>
+#> <environment: 0x796ff6c388>
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$distribution
@@ -324,28 +324,28 @@ tuned_glm
 #> 
 #> $optimal_combination
 #>   comb_id poly inter_order distribution model mae_mean   mae_sd corr_spear_mean
-#> 1  comb_1    1           1           NO   glm 25.21718 4.501824       0.2007036
+#> 1  comb_1    1           1           NO   glm 24.72573 2.737415       0.3425175
 #>   corr_spear_sd corr_pear_mean corr_pear_sd inter_mean inter_sd slope_mean
-#> 1     0.1324206      0.2554389    0.1506896   9.836541 11.77087  0.6341309
+#> 1     0.1620906      0.3530433    0.1987132    2.92853 23.76395  0.9772104
 #>    slope_sd pdisp_mean  pdisp_sd
-#> 1 0.4210576  0.4648498 0.1729726
+#> 1 0.8838584  0.5963692 0.4067683
 #> 
 #> $all_combinations
 #>   comb_id poly inter_order distribution model mae_mean   mae_sd corr_spear_mean
-#> 1  comb_1    1           1           NO   glm 25.21718 4.501824       0.2007036
-#> 2  comb_2    2           1           NO   glm 25.21718 4.501824       0.2007036
-#> 3  comb_3    1           1           TF   glm 24.54533 3.877920       0.1253235
-#> 4  comb_4    2           1           TF   glm 24.54533 3.877920       0.1253235
+#> 1  comb_1    1           1           NO   glm 24.72573 2.737415       0.3425175
+#> 2  comb_2    2           1           NO   glm 24.72573 2.737415       0.3425175
+#> 3  comb_3    1           1           TF   glm 24.15960 2.246918       0.3208832
+#> 4  comb_4    2           1           TF   glm 24.15960 2.246918       0.3208832
 #>   corr_spear_sd corr_pear_mean corr_pear_sd inter_mean inter_sd slope_mean
-#> 1     0.1324206      0.2554389    0.1506896   9.836541 11.77087  0.6341309
-#> 2     0.1324206      0.2554389    0.1506896   9.836541 11.77087  0.6341309
-#> 3     0.1303364      0.1909297    0.2537049  14.973462 14.22892  0.6558709
-#> 4     0.1303364      0.1909297    0.2537049  14.973462 14.22892  0.6558709
+#> 1     0.1620906      0.3530433    0.1987132    2.92853 23.76395  0.9772104
+#> 2     0.1620906      0.3530433    0.1987132    2.92853 23.76395  0.9772104
+#> 3     0.1859962      0.3039707    0.1800366   11.53093 15.13700  1.1216698
+#> 4     0.1859962      0.3039707    0.1800366   11.53093 15.13700  1.1216698
 #>    slope_sd pdisp_mean  pdisp_sd
-#> 1 0.4210576  0.4648498 0.1729726
-#> 2 0.4210576  0.4648498 0.1729726
-#> 3 0.7848827  0.3978921 0.1716193
-#> 4 0.7848827  0.3978921 0.1716193
+#> 1 0.8838584  0.5963692 0.4067683
+#> 2 0.8838584  0.5963692 0.4067683
+#> 3 1.0410487  0.5285745 0.4652728
+#> 4 1.0410487  0.5285745 0.4652728
 #> 
 # }
 ```

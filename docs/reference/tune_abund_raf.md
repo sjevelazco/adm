@@ -175,8 +175,8 @@ tuned_raf
 #>                      Number of trees: 100
 #> No. of variables tried at each split: 2
 #> 
-#>           Mean of squared residuals: 728.9428
-#>                     % Var explained: 4.35
+#>           Mean of squared residuals: 718.9217
+#>                     % Var explained: 5.67
 #> 
 #> $predictors
 #> # A tibble: 1 × 6
@@ -188,7 +188,7 @@ tuned_raf
 #> # A tibble: 1 × 13
 #>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean
 #>   <chr>    <dbl>  <dbl>           <dbl>         <dbl>          <dbl>
-#> 1 raf       20.3  0.558           0.270        0.0770          0.215
+#> 1 raf       20.9  0.511           0.274        0.0128          0.205
 #> # ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,
 #> #   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>
 #> 
@@ -196,24 +196,24 @@ tuned_raf
 #> # A tibble: 3 × 9
 #>   replica partition model   mae corr_spear corr_pear inter slope pdisp
 #>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl> <dbl> <dbl>
-#> 1 1       1         raf    19.8      0.329    0.279   8.36 0.399 0.700
-#> 2 1       2         raf    20.9      0.183    0.0789 20.7  0.215 0.367
-#> 3 1       3         raf    20.4      0.297    0.287   8.12 0.832 0.345
+#> 1 1       1         raf    21.4      0.260     0.235  9.83 0.294 0.800
+#> 2 1       2         raf    20.4      0.279     0.143 16.5  0.428 0.335
+#> 3 1       3         raf    20.9      0.284     0.237 11.5  0.742 0.319
 #> 
 #> $predicted_part
 #> # A tibble: 200 × 4
 #>    replica partition observed predicted
 #>    <chr>   <chr>        <dbl>     <dbl>
-#>  1 1       1               50      35.9
-#>  2 1       1               30      33.5
-#>  3 1       1               10      12.7
-#>  4 1       1               10      19.5
-#>  5 1       1               10      35.5
-#>  6 1       1               10      30.1
-#>  7 1       1               40      32.9
-#>  8 1       1               10      26.8
-#>  9 1       1               50      48.7
-#> 10 1       1               20      32.1
+#>  1 1       1               50      32.2
+#>  2 1       1               30      28.1
+#>  3 1       1               10      17.1
+#>  4 1       1               10      20.8
+#>  5 1       1               10      33.5
+#>  6 1       1               10      33.4
+#>  7 1       1               40      34.7
+#>  8 1       1               10      28.9
+#>  9 1       1               50      43.6
+#> 10 1       1               20      33.4
 #> # ℹ 190 more rows
 #> 
 #> $metadata
@@ -224,11 +224,11 @@ tuned_raf
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:40:35 PDT"
+#> [1] "2026-12-01 11:13:27 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12 + elevation + sand + eco
-#> <environment: 0x6dda9e0e8>
+#> <environment: 0x7971cc4f90>
 #> 
 #> $metadata$importance
 #> [1] FALSE
@@ -246,29 +246,29 @@ tuned_raf
 #> 
 #> 
 #> $optimal_combination
-#>   comb_id mtry ntree model mae_mean   mae_sd corr_spear_mean corr_spear_sd
-#> 3  comb_3    2   100   raf 20.26949 0.858931       0.2715684     0.1008452
+#>   comb_id mtry ntree model mae_mean    mae_sd corr_spear_mean corr_spear_sd
+#> 3  comb_3    2   100   raf 20.36997 0.6650805       0.2938183    0.03629243
 #>   corr_pear_mean corr_pear_sd inter_mean inter_sd slope_mean  slope_sd
-#> 3      0.2271266    0.1423189    11.6307 8.483081  0.5058793 0.3820859
+#> 3      0.2366638   0.07643991   11.52065 4.748911  0.5249562 0.1189942
 #>   pdisp_mean  pdisp_sd
-#> 3  0.4704724 0.1968739
+#> 3  0.4780838 0.2409762
 #> 
 #> $all_combinations
 #>   comb_id mtry ntree model mae_mean    mae_sd corr_spear_mean corr_spear_sd
-#> 1  comb_1    2    50   raf 20.42383 0.8788225       0.2596367    0.11386300
-#> 2  comb_2    3    50   raf 20.99984 0.7110636       0.2425709    0.07487930
-#> 3  comb_3    2   100   raf 20.26949 0.8589310       0.2715684    0.10084522
-#> 4  comb_4    3   100   raf 20.63031 0.3296048       0.2442177    0.07739837
-#>   corr_pear_mean corr_pear_sd inter_mean  inter_sd slope_mean  slope_sd
-#> 1      0.2196949    0.1813738   11.43846 11.869116  0.5390408 0.5849263
-#> 2      0.1907682    0.1409322   14.07839  8.515779  0.4057176 0.4035233
-#> 3      0.2271266    0.1423189   11.63070  8.483081  0.5058793 0.3820859
-#> 4      0.1978030    0.1351581   13.56967  8.135619  0.4319145 0.3789949
+#> 1  comb_1    2    50   raf 20.80894 0.4390654       0.2920589   0.009606067
+#> 2  comb_2    3    50   raf 21.22230 0.5794594       0.2404735   0.042631709
+#> 3  comb_3    2   100   raf 20.36997 0.6650805       0.2938183   0.036292434
+#> 4  comb_4    3   100   raf 21.29644 0.6463433       0.2615358   0.021722724
+#>   corr_pear_mean corr_pear_sd inter_mean inter_sd slope_mean  slope_sd
+#> 1      0.2245995   0.04685025   11.41777 2.666755  0.5319360 0.2803678
+#> 2      0.1695713   0.08307189   15.78316 5.968831  0.3497476 0.1528872
+#> 3      0.2366638   0.07643991   11.52065 4.748911  0.5249562 0.1189942
+#> 4      0.1971904   0.08674515   13.67652 5.044470  0.4379026 0.2898411
 #>   pdisp_mean  pdisp_sd
-#> 1  0.4692900 0.1973203
-#> 2  0.5365805 0.2830610
-#> 3  0.4704724 0.1968739
-#> 4  0.4975310 0.2123992
+#> 1  0.5073642 0.2882895
+#> 2  0.4977085 0.2432413
+#> 3  0.4780838 0.2409762
+#> 4  0.5203882 0.2813769
 #> 
 # }
 ```

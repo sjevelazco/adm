@@ -204,7 +204,7 @@ mxgb
 #>             train_observer, nrounds)), evals = fm_evals, verbose = 0, 
 #>     early_stopping_rounds = fm_early_stopping)
 #> # of features: 3 
-#> # of rounds:  16 
+#> # of rounds:  20 
 #> 
 #> $predictors
 #> # A tibble: 1 × 5
@@ -216,32 +216,32 @@ mxgb
 #> # A tibble: 1 × 13
 #>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean
 #>   <chr>    <dbl>  <dbl>           <dbl>         <dbl>          <dbl>
-#> 1 xgb       22.4   1.91           0.422        0.0338          0.324
+#> 1 xgb       22.5  0.806           0.442         0.100          0.347
 #> # ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,
 #> #   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>
 #> 
 #> $performance_part
 #> # A tibble: 3 × 9
-#>   replica partition model   mae corr_spear corr_pear inter slope pdisp
-#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl> <dbl> <dbl>
-#> 1 1       1         xgb    21.8      0.446     0.400  1.03 0.929 0.431
-#> 2 1       2         xgb    20.9      0.383     0.243  5.83 0.758 0.320
-#> 3 1       3         xgb    24.6      0.436     0.330  4.84 0.969 0.340
+#>   replica partition model   mae corr_spear corr_pear  inter slope pdisp
+#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl>  <dbl> <dbl> <dbl>
+#> 1 1       1         xgb    21.8      0.447     0.381   3.87 0.827 0.461
+#> 2 1       2         xgb    22.3      0.340     0.243 -10.4  1.25  0.195
+#> 3 1       3         xgb    23.4      0.540     0.416  -4.32 1.32  0.314
 #> 
 #> $predicted_part
 #> # A tibble: 562 × 4
 #>    replica partition observed predicted
 #>    <chr>   <chr>        <dbl>     <dbl>
-#>  1 1       1             13.3      18.4
-#>  2 1       1             20        15.1
-#>  3 1       1             10        14.4
-#>  4 1       1             23.3      15.7
-#>  5 1       1             10        20.6
-#>  6 1       1             10        26.1
-#>  7 1       1             20        18.1
-#>  8 1       1             10        11.6
-#>  9 1       1             15        15.1
-#> 10 1       1             10        14.3
+#>  1 1       1             13.3     16.8 
+#>  2 1       1             20       16.1 
+#>  3 1       1             10       13.5 
+#>  4 1       1             23.3     16.9 
+#>  5 1       1             10       28.0 
+#>  6 1       1             10       28.6 
+#>  7 1       1             20       14.7 
+#>  8 1       1             10        8.38
+#>  9 1       1             15       13.8 
+#> 10 1       1             10       12.7 
 #> # ℹ 552 more rows
 #> 
 #> $metadata
@@ -252,7 +252,7 @@ mxgb
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:39:17 PDT"
+#> [1] "2026-12-01 11:11:55 PST"
 #> 
 #> $metadata$evals
 #> NULL
@@ -261,7 +261,7 @@ mxgb
 #> NULL
 #> 
 #> $metadata$boosted_rounds
-#> [1] 16
+#> [1] 20
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$objective

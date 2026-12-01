@@ -154,12 +154,12 @@ msvm
 #>  parameter : epsilon = 0.1  cost C = 1 
 #> 
 #> Gaussian Radial Basis kernel function. 
-#>  Hyperparameter : sigma =  1.0095575217254 
+#>  Hyperparameter : sigma =  1.03497419355008 
 #> 
-#> Number of Support Vectors : 426 
+#> Number of Support Vectors : 417 
 #> 
-#> Objective Function Value : -229.9293 
-#> Training error : 0.818788 
+#> Objective Function Value : -231.6472 
+#> Training error : 0.826635 
 #> 
 #> $predictors
 #> # A tibble: 1 × 6
@@ -171,7 +171,7 @@ msvm
 #> # A tibble: 1 × 13
 #>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean
 #>   <chr>    <dbl>  <dbl>           <dbl>         <dbl>          <dbl>
-#> 1 svm       20.2   2.00           0.475        0.0591          0.377
+#> 1 svm       20.3   2.16           0.466        0.0910          0.367
 #> # ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,
 #> #   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>
 #> 
@@ -179,24 +179,24 @@ msvm
 #> # A tibble: 3 × 9
 #>   replica partition model   mae corr_spear corr_pear inter slope pdisp
 #>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl> <dbl> <dbl>
-#> 1 1       1         svm    19.9      0.502     0.400  8.61 0.934 0.428
-#> 2 1       2         svm    18.5      0.407     0.274 10.6  0.764 0.358
-#> 3 1       3         svm    22.4      0.515     0.458 -2.05 1.58  0.290
+#> 1 1       1         svm    19.2      0.521     0.394  8.10 0.911 0.433
+#> 2 1       2         svm    18.8      0.361     0.245 13.0  0.679 0.361
+#> 3 1       3         svm    22.7      0.516     0.463 -3.33 1.68  0.275
 #> 
 #> $predicted_part
 #> # A tibble: 562 × 4
 #>    replica partition observed predicted
 #>    <chr>   <chr>        <dbl>     <dbl>
-#>  1 1       1             13.3     16.2 
-#>  2 1       1             20       13.8 
-#>  3 1       1             10       14.8 
-#>  4 1       1             23.3     14.1 
-#>  5 1       1             10       23.3 
-#>  6 1       1             10       16.5 
-#>  7 1       1             20       15.4 
-#>  8 1       1             10        7.50
-#>  9 1       1             15       10.9 
-#> 10 1       1             10       11.4 
+#>  1 1       1             13.3     22.3 
+#>  2 1       1             20       14.7 
+#>  3 1       1             10       14.2 
+#>  4 1       1             23.3     13.9 
+#>  5 1       1             10       21.5 
+#>  6 1       1             10       19.0 
+#>  7 1       1             20       14.8 
+#>  8 1       1             10        9.12
+#>  9 1       1             15       14.5 
+#> 10 1       1             10       10.2 
 #> # ℹ 552 more rows
 #> 
 #> $metadata
@@ -207,11 +207,11 @@ msvm
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:39:17 PDT"
+#> [1] "2026-12-01 11:11:55 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12 + elevation + sand + eco
-#> <environment: 0x6dcf66ee8>
+#> <environment: 0x798a8fe5f0>
 #> 
 #> $metadata$type
 #> [1] "eps-svr"

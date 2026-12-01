@@ -206,7 +206,7 @@ with *tune_abund_raf* to tune and validate a RAF model:
 `#> `\
 `#> Fitting the best model...`\
 `#> The best model was achieved with: `\
-`#>  mtry = 4 and ntree = 300`
+`#>  mtry = 2 and ntree = 100`
 
 The function returns a list with the following elements:
 
@@ -226,11 +226,11 @@ The function returns a list with the following elements:
 `#> Call:`\
 `#>  randomForest(formula = formula1, data = data, mtry = mtry, ntree = ntree,      importance = FALSE) `\
 `#>                Type of random forest: regression`\
-`#>                      Number of trees: 300`\
-`#> No. of variables tried at each split: 4`\
+`#>                      Number of trees: 100`\
+`#> No. of variables tried at each split: 2`\
 `#> `\
-`#>           Mean of squared residuals: 152.3461`\
-`#>                     % Var explained: 19.43`
+`#>           Mean of squared residuals: 150.9444`\
+`#>                     % Var explained: 20.17`
 
 “predictors”: a tibble containing relevant informations about the model
 fitted.
@@ -249,7 +249,7 @@ fitted.
 `#> ``# A tibble: 1 × 13`\
 `#>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean`\
 `#>   ``<chr>``    ``<dbl>``  ``<dbl>``           ``<dbl>``         ``<dbl>``          ``<dbl>`\
-`#> ``1`` raf       7.70   1.93           0.397         0.177          0.309`\
+`#> ``1`` raf       7.83   1.95           0.356         0.200          0.309`\
 `#> ``# ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,`\
 `#> ``#   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>`
 
@@ -260,9 +260,9 @@ fitted.
 `#> ``# A tibble: 3 × 9`\
 `#>   replica partition model   mae corr_spear corr_pear inter slope pdisp`\
 `#>   ``<chr>``   ``<chr>``     ``<chr>`` ``<dbl>``      ``<dbl>``     ``<dbl>`` ``<dbl>`` ``<dbl>`` ``<dbl>`\
-`#> ``1`` 1       1         raf    9.83      0.584     0.475  1.75 0.992 0.478`\
-`#> ``2`` 1       2         raf    7.19      0.376     0.260  3.64 0.402 0.646`\
-`#> ``3`` 1       3         raf    6.08      0.232     0.193  3.38 0.395 0.488`
+`#> ``1`` 1       1         raf   10.0       0.572     0.456  1.62 1.08  0.422`\
+`#> ``2`` 1       2         raf    7.22      0.321     0.298  2.84 0.509 0.586`\
+`#> ``3`` 1       3         raf    6.25      0.176     0.171  3.51 0.392 0.437`
 
 “predicted_part”: predictions for each partition.
 
@@ -271,12 +271,12 @@ fitted.
 `#> ``# A tibble: 6 × 4`\
 `#>   replica partition observed predicted`\
 `#>   ``<chr>``   ``<chr>``        ``<int>``     ``<dbl>`\
-`#> ``1`` 1       1               10     0.783`\
-`#> ``2`` 1       1               10     0.937`\
-`#> ``3`` 1       1                0     0.233`\
-`#> ``4`` 1       1               10    10.0  `\
-`#> ``5`` 1       1               10     9.87 `\
-`#> ``6`` 1       1               10     9.01`
+`#> ``1`` 1       1               10  1.06``e``+ 0`\
+`#> ``2`` 1       1               10  2.35``e``+ 0`\
+`#> ``3`` 1       1                0  8.62``e``-16`\
+`#> ``4`` 1       1               10  1.06``e``+ 1`\
+`#> ``5`` 1       1               10  1.13``e``+ 1`\
+`#> ``6`` 1       1               10  9.11``e``+ 0`
 
 “optimal_combination”: the set of hyperparameters values considered the
 best given the metrics and its performance.
@@ -285,42 +285,42 @@ best given the metrics and its performance.
 `mraf``$``optimal_combination`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` ``dplyr``::`[`glimpse`](https://pillar.r-lib.org/reference/glimpse.html)`(``)`\
 `#> Rows: 1`\
 `#> Columns: 16`\
-`#> $ comb_id         ``<chr>`` "comb_4"`\
-`#> $ mtry            ``<dbl>`` 4`\
-`#> $ ntree           ``<dbl>`` 300`\
+`#> $ comb_id         ``<chr>`` "comb_1"`\
+`#> $ mtry            ``<dbl>`` 2`\
+`#> $ ntree           ``<dbl>`` 100`\
 `#> $ model           ``<chr>`` "raf"`\
-`#> $ mae_mean        ``<dbl>`` 7.705056`\
-`#> $ mae_sd          ``<dbl>`` 1.936323`\
-`#> $ corr_spear_mean ``<dbl>`` 0.3963133`\
-`#> $ corr_spear_sd   ``<dbl>`` 0.1708365`\
-`#> $ corr_pear_mean  ``<dbl>`` 0.3129542`\
-`#> $ corr_pear_sd    ``<dbl>`` 0.1429257`\
-`#> $ inter_mean      ``<dbl>`` 2.901719`\
-`#> $ inter_sd        ``<dbl>`` 0.9437854`\
-`#> $ slope_mean      ``<dbl>`` 0.5990813`\
-`#> $ slope_sd        ``<dbl>`` 0.3226842`\
-`#> $ pdisp_mean      ``<dbl>`` 0.5380095`\
-`#> $ pdisp_sd        ``<dbl>`` 0.08471985`
+`#> $ mae_mean        ``<dbl>`` 7.725325`\
+`#> $ mae_sd          ``<dbl>`` 1.912116`\
+`#> $ corr_spear_mean ``<dbl>`` 0.3957206`\
+`#> $ corr_spear_sd   ``<dbl>`` 0.1997816`\
+`#> $ corr_pear_mean  ``<dbl>`` 0.3273751`\
+`#> $ corr_pear_sd    ``<dbl>`` 0.1364194`\
+`#> $ inter_mean      ``<dbl>`` 2.212138`\
+`#> $ inter_sd        ``<dbl>`` 1.09894`\
+`#> $ slope_mean      ``<dbl>`` 0.694326`\
+`#> $ slope_sd        ``<dbl>`` 0.3549671`\
+`#> $ pdisp_mean      ``<dbl>`` 0.4858197`\
+`#> $ pdisp_sd        ``<dbl>`` 0.08528853`
 
 “all_combinations”: performance for every hyper-parameter combination.
 
 \
 `mraf``$``all_combinations`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `[`head`](https://rspatial.github.io/terra/reference/headtail.html)`(``)`\
 `#>   comb_id mtry ntree model mae_mean   mae_sd corr_spear_mean corr_spear_sd`\
-`#> 1  comb_1    2   100   raf 7.855477 1.822326       0.3689964     0.1988137`\
-`#> 2  comb_2    4   100   raf 7.776412 2.021562       0.3899182     0.1754987`\
-`#> 3  comb_3    2   300   raf 7.807794 1.954262       0.3768522     0.1972647`\
-`#> 4  comb_4    4   300   raf 7.705056 1.936323       0.3963133     0.1708365`\
+`#> 1  comb_1    2   100   raf 7.725325 1.912116       0.3957206     0.1997816`\
+`#> 2  comb_2    4   100   raf 7.699169 1.922691       0.4034734     0.1848873`\
+`#> 3  comb_3    2   300   raf 7.779305 1.923007       0.3857615     0.1944109`\
+`#> 4  comb_4    4   300   raf 7.710199 1.986432       0.3990252     0.1671503`\
 `#>   corr_pear_mean corr_pear_sd inter_mean  inter_sd slope_mean  slope_sd`\
-`#> 1      0.3052569    0.1668113   2.414984 1.8871992  0.6564074 0.4790029`\
-`#> 2      0.2970345    0.1577941   3.174406 1.0934607  0.5650666 0.3164487`\
-`#> 3      0.3108264    0.1403134   2.236968 1.5348106  0.6986172 0.4129176`\
-`#> 4      0.3129542    0.1429257   2.901719 0.9437854  0.5990813 0.3226842`\
+`#> 1      0.3273751    0.1364194   2.212138 1.0989397  0.6943260 0.3549671`\
+`#> 2      0.3093777    0.1521959   3.065208 0.8504483  0.5773535 0.3223437`\
+`#> 3      0.3193188    0.1400029   2.221816 1.6795127  0.6929058 0.4313030`\
+`#> 4      0.3078014    0.1437205   2.953654 0.9315330  0.5986132 0.3257194`\
 `#>   pdisp_mean   pdisp_sd`\
-`#> 1  0.5023722 0.11113723`\
-`#> 2  0.5351318 0.09201974`\
-`#> 3  0.4686155 0.10214885`\
-`#> 4  0.5380095 0.08471985`
+`#> 1  0.4858197 0.08528853`\
+`#> 2  0.5469413 0.07757607`\
+`#> 3  0.4972874 0.12893020`\
+`#> 4  0.5286944 0.08646245`
 
 ### GLM
 
@@ -603,14 +603,14 @@ is a “luz_module_fitted” from *torch* and *luz* packages.
 `mdnn``$``model`\
 `` #> A `luz_module_fitted` ``\
 `#> ── Time ────────────────────────────────────────────────────────────────────────`\
-`#> • Total time: 1.5s`\
-`#> • Avg time per training epoch: 122ms`\
+`#> • Total time: 2.8s`\
+`#> • Avg time per training epoch: 113ms`\
 `#> `\
 `#> ── Results ─────────────────────────────────────────────────────────────────────`\
 `#> Metrics observed in the last epoch.`\
 `#> `\
 `#> ``ℹ`` Training:`\
-`#> loss: 0.5273`\
+`#> loss: 0.5125`\
 `#> `\
 `#> ── Model ───────────────────────────────────────────────────────────────────────`\
 `` #> An `nn_module` containing 86 parameters. ``\
@@ -634,9 +634,9 @@ dataframe, using *adm_summarize* function:
 `#> ``# A tibble: 3 × 14`\
 `#>   model_ID model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean`\
 `#>      ``<int>`` ``<chr>``    ``<dbl>``  ``<dbl>``           ``<dbl>``         ``<dbl>``          ``<dbl>`\
-`#> ``1``        1 dnn      0.590  0.209           0.290        0.067``6``          0.219`\
-`#> ``2``        2 raf      7.70   1.93            0.397        0.177           0.309`\
-`#> ``3``        3 glm      7.41   2.62            0.505        0.167           0.428`\
+`#> ``1``        1 dnn      0.557  0.174           0.399         0.222          0.284`\
+`#> ``2``        2 raf      7.83   1.95            0.356         0.200          0.309`\
+`#> ``3``        3 glm      7.41   2.62            0.505         0.167          0.428`\
 `#> ``# ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,`\
 `#> ``#   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>`
 

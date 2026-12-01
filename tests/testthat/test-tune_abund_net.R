@@ -3,6 +3,10 @@ data("sppabund")
 some_sp <- sppabund %>%
   dplyr::filter(species == "Species two") %>%
   dplyr::select(-.part2, -.part3)
+# Neural networks need predictors on a similar scale
+for (v in c("bio12", "elevation", "sand")) {
+  some_sp[[v]] <- as.numeric(scale(some_sp[[v]]))
+}
 net_grid <- expand.grid(
   size = c(4, 8, 12),
   decay = seq(from = 0, to = 0.4, by = 0.1)

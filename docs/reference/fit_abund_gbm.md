@@ -215,11 +215,11 @@ mgbm
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:39:14 PDT"
+#> [1] "2026-12-01 11:11:52 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12 + elevation + sand + eco
-#> <environment: 0x6d1d02270>
+#> <environment: 0x795f8132a0>
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$distribution

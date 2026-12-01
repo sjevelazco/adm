@@ -173,13 +173,13 @@ tuned_gbm <- tune_abund_gbm(
 #> ind_ha ~ bio12 + elevation + sand + eco
 #> Replica number: 1/1
 #> -- Partition number 1/3
-#> Using 50 trees...
+#> Using 100 trees...
 #> -- Partition number 2/3
-#> Using 50 trees...
+#> Using 100 trees...
 #> -- Partition number 3/3
-#> Using 50 trees...
+#> Using 100 trees...
 #> The best model was achieved with: 
-#>  n.trees = 50, interaction.depth = 4, n.minobsinnode = 5 and shrinkage = 0.1
+#>  n.trees = 100, interaction.depth = 4, n.minobsinnode = 5 and shrinkage = 0.1
 
 tuned_gbm
 #> $model
@@ -187,7 +187,7 @@ tuned_gbm
 #>     n.trees = n.trees, interaction.depth = interaction.depth, 
 #>     n.minobsinnode = n.minobsinnode, shrinkage = shrinkage, bag.fraction = 0.9)
 #> A gradient boosted model with gaussian loss function.
-#> 50 iterations were performed.
+#> 100 iterations were performed.
 #> There were 4 predictors of which 4 had non-zero influence.
 #> 
 #> $predictors
@@ -200,7 +200,7 @@ tuned_gbm
 #> # A tibble: 1 × 13
 #>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean
 #>   <chr>    <dbl>  <dbl>           <dbl>         <dbl>          <dbl>
-#> 1 gbm       25.2   1.08           0.406         0.103          0.305
+#> 1 gbm       25.7  0.937           0.390         0.108          0.281
 #> # ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,
 #> #   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>
 #> 
@@ -208,24 +208,24 @@ tuned_gbm
 #> # A tibble: 3 × 9
 #>   replica partition model   mae corr_spear corr_pear inter slope pdisp
 #>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl> <dbl> <dbl>
-#> 1 1       1         gbm    24.1      0.426     0.298 11.7  0.413 0.722
-#> 2 1       2         gbm    26.3      0.295     0.249 13.3  0.509 0.488
-#> 3 1       3         gbm    25.1      0.498     0.369  6.46 1.14  0.324
+#> 1 1       1         gbm    25.0      0.391     0.256 14.9  0.315 0.813
+#> 2 1       2         gbm    26.7      0.282     0.243 14.8  0.459 0.531
+#> 3 1       3         gbm    25.2      0.498     0.342  8.32 1.04  0.329
 #> 
 #> $predicted_part
 #> # A tibble: 200 × 4
 #>    replica partition observed predicted
 #>    <chr>   <chr>        <dbl>     <dbl>
-#>  1 1       1             10        29.1
-#>  2 1       1             10        11.5
-#>  3 1       1             10        18.6
-#>  4 1       1             15        20.0
-#>  5 1       1             13.3      32.1
-#>  6 1       1             40        29.5
-#>  7 1       1             10        38.5
-#>  8 1       1             80        28.1
-#>  9 1       1             30        53.4
-#> 10 1       1             30        38.8
+#>  1 1       1             10       28.3 
+#>  2 1       1             10        8.62
+#>  3 1       1             10       21.1 
+#>  4 1       1             15       24.6 
+#>  5 1       1             13.3     23.9 
+#>  6 1       1             40       37.7 
+#>  7 1       1             10       33.6 
+#>  8 1       1             80       26.6 
+#>  9 1       1             30       61.5 
+#> 10 1       1             30       37.2 
 #> # ℹ 190 more rows
 #> 
 #> $metadata
@@ -236,18 +236,18 @@ tuned_gbm
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:40:22 PDT"
+#> [1] "2026-12-01 11:13:11 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12 + elevation + sand + eco
-#> <environment: 0x6d01d8708>
+#> <environment: 0x79739a34d0>
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$distribution
 #> [1] "gaussian"
 #> 
 #> $metadata$hyperparameters$n.trees
-#> [1] 50
+#> [1] 100
 #> 
 #> $metadata$hyperparameters$interaction.depth
 #> [1] 4
@@ -268,40 +268,40 @@ tuned_gbm
 #> 
 #> $optimal_combination
 #>   comb_id interaction.depth n.trees n.minobsinnode shrinkage model mae_mean
-#> 2  comb_2                 4      50              5       0.1   gbm  24.5396
+#> 4  comb_4                 4     100              5       0.1   gbm 24.79348
 #>     mae_sd corr_spear_mean corr_spear_sd corr_pear_mean corr_pear_sd inter_mean
-#> 2 1.175909        0.439382     0.0942566      0.3188383   0.05439596   8.543514
-#>   inter_sd slope_mean  slope_sd pdisp_mean  pdisp_sd
-#> 2 4.989447  0.7635458 0.4627265  0.4925684 0.2032781
+#> 4 1.684843        0.408885    0.07077491      0.3156204    0.0269122   12.45417
+#>    inter_sd slope_mean  slope_sd pdisp_mean  pdisp_sd
+#> 4 0.6074553  0.6272268 0.2648865   0.557406 0.2093071
 #> 
 #> $all_combinations
 #>   comb_id interaction.depth n.trees n.minobsinnode shrinkage model mae_mean
-#> 1  comb_1                 2      50              5       0.1   gbm 24.59903
-#> 2  comb_2                 4      50              5       0.1   gbm 24.53960
-#> 3  comb_3                 2     100              5       0.1   gbm 25.30358
-#> 4  comb_4                 4     100              5       0.1   gbm 25.51844
-#> 5  comb_5                 2      50              5       0.5   gbm 25.55495
-#> 6  comb_6                 4      50              5       0.5   gbm 28.23054
-#> 7  comb_7                 2     100              5       0.5   gbm 26.89802
-#> 8  comb_8                 4     100              5       0.5   gbm 28.69277
+#> 1  comb_1                 2      50              5       0.1   gbm 25.06050
+#> 2  comb_2                 4      50              5       0.1   gbm 25.15395
+#> 3  comb_3                 2     100              5       0.1   gbm 25.59932
+#> 4  comb_4                 4     100              5       0.1   gbm 24.79348
+#> 5  comb_5                 2      50              5       0.5   gbm 27.10627
+#> 6  comb_6                 4      50              5       0.5   gbm 27.08278
+#> 7  comb_7                 2     100              5       0.5   gbm 27.15149
+#> 8  comb_8                 4     100              5       0.5   gbm 28.85214
 #>      mae_sd corr_spear_mean corr_spear_sd corr_pear_mean corr_pear_sd
-#> 1 1.3739845       0.4212312    0.10987698      0.3178379   0.03956656
-#> 2 1.1759085       0.4393820    0.09425660      0.3188383   0.05439596
-#> 3 1.7393081       0.3899737    0.04867160      0.2945648   0.01674861
-#> 4 1.6921530       0.3808268    0.07164847      0.2837482   0.01158143
-#> 5 1.6824385       0.3660762    0.06735540      0.2750621   0.01010270
-#> 6 2.2534463       0.3006351    0.03545816      0.2539959   0.04217415
-#> 7 0.3413461       0.2989221    0.05233153      0.2615484   0.03489487
-#> 8 1.3733684       0.3067919    0.03729949      0.2463326   0.02059558
-#>   inter_mean  inter_sd slope_mean   slope_sd pdisp_mean  pdisp_sd
-#> 1   6.288299 3.3121072  0.8502268 0.43747738  0.4296063 0.1818291
-#> 2   8.543514 4.9894471  0.7635458 0.46272649  0.4925684 0.2032781
-#> 3  11.108509 0.3570896  0.6610716 0.29073631  0.4995977 0.1950403
-#> 4  13.720162 0.4256199  0.5663821 0.25134430  0.5622595 0.2142053
-#> 5  16.498663 2.4877867  0.4844660 0.16721275  0.6140074 0.2056581
-#> 6  19.680266 3.1836586  0.3580724 0.07271545  0.7350929 0.2302327
-#> 7  17.405842 1.4834507  0.4367597 0.19792706  0.6754013 0.2558619
-#> 8  19.691298 3.2110553  0.3739251 0.16027813  0.7313334 0.2629399
+#> 1 1.1926283       0.4050658    0.08235608      0.3026424   0.03381330
+#> 2 1.9528016       0.4115158    0.08997321      0.2968622   0.05514226
+#> 3 1.9118329       0.3875312    0.10191861      0.2915077   0.04458926
+#> 4 1.6848432       0.4088850    0.07077491      0.3156204   0.02691220
+#> 5 0.5640023       0.3234630    0.06620702      0.2362604   0.03194981
+#> 6 1.4898512       0.3427877    0.15290930      0.2471655   0.08982647
+#> 7 0.9273882       0.3407237    0.05775960      0.2543420   0.05524573
+#> 8 0.6531462       0.2718803    0.07241816      0.2144454   0.05180741
+#>   inter_mean  inter_sd slope_mean  slope_sd pdisp_mean  pdisp_sd
+#> 1    7.80021 0.3123357  0.7735283 0.3240948  0.4435961 0.2023653
+#> 2   11.16582 2.4734315  0.6608329 0.3373552  0.5122771 0.2194198
+#> 3   11.48108 1.6888745  0.6489225 0.3287156  0.5060558 0.1896832
+#> 4   12.45417 0.6074553  0.6272268 0.2648865  0.5574060 0.2093071
+#> 5   16.90802 1.7351542  0.4343230 0.2198836  0.6305271 0.2637066
+#> 6   17.68549 1.6954153  0.4223849 0.2802072  0.6706178 0.2258374
+#> 7   18.23788 2.9341885  0.4196073 0.1824412  0.6773741 0.2509991
+#> 8   19.89639 0.9040068  0.3503260 0.2023018  0.7098637 0.2627607
 #> 
 # }
 ```

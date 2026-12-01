@@ -118,19 +118,24 @@ some_sp$ind_ha %>% hist()
 some_sp <-
   balance_dataset(some_sp, response = "ind_ha", absence_ratio = 0.2)
 
+# Neural networks need predictors on a similar scale
+for (v in c("bio12", "elevation", "sand")) {
+  some_sp <- adm_transform(some_sp, variable = v, method = "zscore")
+}
+
 # Fit a NET model
 mnet <- fit_abund_net(
   data = some_sp,
   response = "ind_ha",
-  predictors = c("bio12", "elevation", "sand"),
+  predictors = c("bio12_zscore", "elevation_zscore", "sand_zscore"),
   predictors_f = c("eco"),
   partition = ".part1",
-  size = 32,
+  size = 8,
   decay = 0.1,
   predict_part = TRUE
 )
 #> Formula used for model fitting:
-#> ind_ha ~ bio12 + elevation + sand + eco
+#> ind_ha ~ bio12_zscore + elevation_zscore + sand_zscore + eco
 #> Replica number: 1/1
 #> -- Partition number 1/3
 #> -- Partition number 2/3
@@ -138,47 +143,47 @@ mnet <- fit_abund_net(
 
 mnet
 #> $model
-#> a 28-32-1 network with 961 weights
-#> inputs: bio12 elevation sand ecoAD ecoAMF ecoAPAF ecoBMDF ecoBY ecoC ecoCADP ecoCAP ecoCDF ecoCM ecoDC ecoE ecoHC ecoHM ecoHP ecoLM ecoP ecoPFS ecoPS ecoSABM ecoSAS ecoSAY ecoSCMS ecoSDMCF ecoUS 
+#> a 28-8-1 network with 241 weights
+#> inputs: bio12_zscore elevation_zscore sand_zscore ecoAD ecoAMF ecoAPAF ecoBMDF ecoBY ecoC ecoCADP ecoCAP ecoCDF ecoCM ecoDC ecoE ecoHC ecoHM ecoHP ecoLM ecoP ecoPFS ecoPS ecoSABM ecoSAS ecoSAY ecoSCMS ecoSDMCF ecoUS 
 #> output(s): ind_ha 
 #> options were - linear output units  decay=0.1
 #> 
 #> $predictors
 #> # A tibble: 1 × 6
-#>   model response c1    c2        c3    f    
-#>   <chr> <chr>    <chr> <chr>     <chr> <chr>
-#> 1 net   ind_ha   bio12 elevation sand  eco  
+#>   model response c1           c2               c3          f    
+#>   <chr> <chr>    <chr>        <chr>            <chr>       <chr>
+#> 1 net   ind_ha   bio12_zscore elevation_zscore sand_zscore eco  
 #> 
 #> $performance
 #> # A tibble: 1 × 13
 #>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean
 #>   <chr>    <dbl>  <dbl>           <dbl>         <dbl>          <dbl>
-#> 1 net       23.8   4.06           0.254         0.197          0.232
+#> 1 net       23.9   2.83           0.446        0.0724          0.311
 #> # ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,
 #> #   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>
 #> 
 #> $performance_part
 #> # A tibble: 3 × 9
-#>   replica partition model   mae corr_spear corr_pear   inter  slope   pdisp
-#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl>   <dbl>  <dbl>   <dbl>
-#> 1 1       1         net    22.1     0.421     0.379     2.66  0.819 0.463  
-#> 2 1       2         net    20.7     0.304     0.240    12.2   0.546 0.441  
-#> 3 1       3         net    28.4     0.0361    0.0763 -339.   13.6   0.00560
+#>   replica partition model   mae corr_spear corr_pear inter slope pdisp
+#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl> <dbl> <dbl>
+#> 1 1       1         net    25.7      0.363     0.291  17.0 0.363 0.800
+#> 2 1       2         net    20.6      0.497     0.308  12.7 0.501 0.614
+#> 3 1       3         net    25.4      0.477     0.335  14.0 0.634 0.528
 #> 
 #> $predicted_part
 #> # A tibble: 562 × 4
 #>    replica partition observed predicted
 #>    <chr>   <chr>        <dbl>     <dbl>
-#>  1 1       1             13.3      17.0
-#>  2 1       1             20        17.0
-#>  3 1       1             10        17.0
-#>  4 1       1             23.3      17.0
-#>  5 1       1             10        17.0
-#>  6 1       1             10        17.0
-#>  7 1       1             20        17.0
-#>  8 1       1             10        17.0
-#>  9 1       1             15        17.0
-#> 10 1       1             10        17.0
+#>  1 1       1             13.3    15.7  
+#>  2 1       1             20      12.8  
+#>  3 1       1             10      31.6  
+#>  4 1       1             23.3    10.2  
+#>  5 1       1             10      -0.423
+#>  6 1       1             10      -0.170
+#>  7 1       1             20       9.54 
+#>  8 1       1             10       9.54 
+#>  9 1       1             15      12.8  
+#> 10 1       1             10       9.54 
 #> # ℹ 552 more rows
 #> 
 #> $metadata
@@ -189,15 +194,15 @@ mnet
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:39:16 PDT"
+#> [1] "2026-12-01 11:11:53 PST"
 #> 
 #> $metadata$formula
-#> ind_ha ~ bio12 + elevation + sand + eco
-#> <environment: 0x6dc42e820>
+#> ind_ha ~ bio12_zscore + elevation_zscore + sand_zscore + eco
+#> <environment: 0x797188ca50>
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$size
-#> [1] 32
+#> [1] 8
 #> 
 #> $metadata$hyperparameters$decay
 #> [1] 0.1

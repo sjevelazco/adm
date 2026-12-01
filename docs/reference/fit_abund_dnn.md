@@ -249,14 +249,14 @@ mdnn
 #> $model
 #> A `luz_module_fitted`
 #> ── Time ────────────────────────────────────────────────────────────────────────
-#> • Total time: 266ms
-#> • Avg time per training epoch: 88ms
+#> • Total time: 239ms
+#> • Avg time per training epoch: 79ms
 #> 
 #> ── Results ─────────────────────────────────────────────────────────────────────
 #> Metrics observed in the last epoch.
 #> 
 #> ℹ Training:
-#> loss: 27.4131
+#> loss: 23.8774
 #> 
 #> ── Model ───────────────────────────────────────────────────────────────────────
 #> An `nn_module` containing 97 parameters.
@@ -277,32 +277,32 @@ mdnn
 #> # A tibble: 1 × 13
 #>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean
 #>   <chr>    <dbl>  <dbl>           <dbl>         <dbl>          <dbl>
-#> 1 dnn       24.9   4.75           0.112         0.181        -0.0560
+#> 1 dnn       26.3   2.65          -0.206         0.128        -0.0661
 #> # ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,
 #> #   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>
 #> 
 #> $performance_part
 #> # A tibble: 3 × 9
-#>   replica partition model   mae corr_spear corr_pear inter  slope pdisp
-#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl>  <dbl> <dbl>
-#> 1 1       1         dnn    23.6     0.194     0.0516  23.5  0.305 0.169
-#> 2 1       2         dnn    21.0     0.237    -0.102   30.5 -0.449 0.228
-#> 3 1       3         dnn    30.2    -0.0950   -0.117   54.3 -1.17  0.100
+#>   replica partition model   mae corr_spear corr_pear inter  slope   pdisp
+#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl>  <dbl>   <dbl>
+#> 1 1       1         dnn    24.3    -0.0587   -0.0883  35.1 -0.584 0.151  
+#> 2 1       2         dnn    25.4    -0.274     0.102   29.3 12.6   0.00807
+#> 3 1       3         dnn    29.3    -0.286    -0.212   66.2 -3.10  0.0682 
 #> 
 #> $predicted_part
 #> # A tibble: 150 × 4
 #>    replica partition observed predicted
 #>    <chr>   <chr>        <dbl>     <dbl>
-#>  1 1       1             10       16.6 
-#>  2 1       1             10       18.6 
-#>  3 1       1             15       16.5 
-#>  4 1       1             13.3      3.71
-#>  5 1       1             40        8.36
-#>  6 1       1             80       10.8 
-#>  7 1       1             30       10.8 
-#>  8 1       1             30       10.8 
-#>  9 1       1             40       10.4 
-#> 10 1       1             90       10.5 
+#>  1 1       1             10       17.3 
+#>  2 1       1             10       18.3 
+#>  3 1       1             15       16.1 
+#>  4 1       1             13.3      9.48
+#>  5 1       1             40       20.7 
+#>  6 1       1             80       11.3 
+#>  7 1       1             30       11.3 
+#>  8 1       1             30       11.2 
+#>  9 1       1             40       11.5 
+#> 10 1       1             90       11.7 
 #> # ℹ 140 more rows
 #> 
 #> $metadata
@@ -313,7 +313,7 @@ mdnn
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:39:06 PDT"
+#> [1] "2026-12-01 11:11:46 PST"
 #> 
 #> $metadata$network
 #> <neural_net> object generator
@@ -325,7 +325,7 @@ mdnn
 #>     clone: function (deep = FALSE, ..., replace_values = TRUE) 
 #>   Private:
 #>     .__clone_r6__: function (deep = FALSE) 
-#>   Parent env: <environment: 0x6f3af50e0>
+#>   Parent env: <environment: 0x7974d0d0a8>
 #>   Locked objects: FALSE
 #>   Locked class: FALSE
 #>   Portable: TRUE
@@ -357,7 +357,7 @@ mdnn
 #>     loop_fun: function (group, param, g, p) 
 #>     step: function (closure = NULL) 
 #>     clone: function (deep = FALSE) 
-#>   Parent env: <environment: 0x6efb33e00>
+#>   Parent env: <environment: 0x7966a33c78>
 #>   Locked objects: FALSE
 #>   Locked class: FALSE
 #>   Portable: TRUE
@@ -372,7 +372,7 @@ mdnn
 #>     clone: function (deep = FALSE, ..., replace_values = TRUE) 
 #>   Private:
 #>     .__clone_r6__: function (deep = FALSE) 
-#>   Parent env: <environment: 0x6ef4fee40>
+#>   Parent env: <environment: 0x7967150c80>
 #>   Locked objects: FALSE
 #>   Locked class: FALSE
 #>   Portable: TRUE

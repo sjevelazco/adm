@@ -146,7 +146,7 @@ require(gamlss)
 #> 
 #>     collapse
 #> Loading required package: parallel
-#>  **********   GAMLSS Version 5.5-0  ********** 
+#>  **********   GAMLSS Version 5.5-5  ********** 
 #> For more on GAMLSS look at https://www.gamlss.com/
 #> Type gamlssNews() to see new features/changes/bug fixes.
 
@@ -255,23 +255,23 @@ mgam
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:39:13 PDT"
+#> [1] "2026-12-01 11:11:51 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ pb(elevation) + pb(sand) + pb(bio3) + pb(bio12)
-#> <environment: 0x6dfdd4f20>
+#> <environment: 0x79761e3658>
 #> 
 #> $metadata$sigma.formula
 #> ~elevation + bio3 + bio12
-#> <environment: 0x6d23d2468>
+#> <environment: 0x7963421888>
 #> 
 #> $metadata$nu.formula
 #> ~1
-#> <environment: 0x6dfdd4f20>
+#> <environment: 0x79761e3658>
 #> 
 #> $metadata$tau.formula
 #> ~1
-#> <environment: 0x6dfdd4f20>
+#> <environment: 0x79761e3658>
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$distribution

@@ -280,23 +280,23 @@ tuned_gam
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:40:19 PDT"
+#> [1] "2026-12-01 11:13:07 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12 + elevation + sand + eco
-#> <environment: 0x6f00bb620>
+#> <environment: 0x79716b44a0>
 #> 
 #> $metadata$sigma.formula
 #> ~1
-#> <environment: 0x6f5384778>
+#> <environment: 0x79758bd000>
 #> 
 #> $metadata$nu.formula
 #> ~1
-#> <environment: 0x6f5384778>
+#> <environment: 0x79758bd000>
 #> 
 #> $metadata$tau.formula
 #> ~1
-#> <environment: 0x6f5384778>
+#> <environment: 0x79758bd000>
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$distribution

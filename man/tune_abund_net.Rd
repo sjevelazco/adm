@@ -84,6 +84,11 @@ some_sp <-
 set.seed(1)
 some_sp <- some_sp[sort(sample(nrow(some_sp), 200)), ]
 
+# Neural networks need predictors on a similar scale
+for (v in c("bio12", "elevation", "sand")) {
+  some_sp <- adm_transform(some_sp, variable = v, method = "zscore")
+}
+
 # Create a grid
 net_grid <- expand.grid(
   size = c(4, 8),
@@ -95,7 +100,7 @@ net_grid <- expand.grid(
 tuned_net <- tune_abund_net(
   data = some_sp,
   response = "ind_ha",
-  predictors = c("bio12", "elevation", "sand"),
+  predictors = c("bio12_zscore", "elevation_zscore", "sand_zscore"),
   predictors_f = c("eco"),
   partition = ".part1",
   predict_part = TRUE,

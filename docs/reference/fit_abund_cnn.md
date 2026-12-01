@@ -276,6 +276,8 @@ mcnn
 #>   `usethis::edit_r_environ()`.
 #> ✖ Using `Sys.setenv()` doesn't work because the env var must be set before R
 #>   starts.
+#> Warning: the standard deviation is zero
+#> Warning: the standard deviation is zero
 #> Warning: Some torch operators might not yet be implemented for the MPS device. A
 #> temporary fix is to set the `PYTORCH_ENABLE_MPS_FALLBACK=1` to use the CPU as a
 #> fall back for those operators:
@@ -286,14 +288,14 @@ mcnn
 #> $model
 #> A `luz_module_fitted`
 #> ── Time ────────────────────────────────────────────────────────────────────────
-#> • Total time: 260ms
-#> • Avg time per training epoch: 86ms
+#> • Total time: 312ms
+#> • Avg time per training epoch: 103ms
 #> 
 #> ── Results ─────────────────────────────────────────────────────────────────────
 #> Metrics observed in the last epoch.
 #> 
 #> ℹ Training:
-#> loss: 23.4182
+#> loss: 25.7714
 #> 
 #> ── Model ───────────────────────────────────────────────────────────────────────
 #> An `nn_module` containing 489 parameters.
@@ -314,32 +316,32 @@ mcnn
 #> # A tibble: 1 × 13
 #>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean
 #>   <chr>    <dbl>  <dbl>           <dbl>         <dbl>          <dbl>
-#> 1 cnn       25.1   2.93          0.0454         0.122         0.0122
+#> 1 cnn       26.3   3.14              NA            NA             NA
 #> # ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,
 #> #   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>
 #> 
 #> $performance_part
 #> # A tibble: 3 × 9
-#>   replica partition model   mae corr_spear corr_pear inter    slope  pdisp
-#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl>    <dbl>  <dbl>
-#> 1 1       1         cnn    24.8     0.160  -0.000602 28.9  -0.00630 0.0956
-#> 2 1       2         cnn    22.3     0.0596  0.180     8.13  2.68    0.0670
-#> 3 1       3         cnn    28.1    -0.0830 -0.142    38.0  -0.639   0.223 
+#>   replica partition model   mae corr_spear corr_pear inter  slope  pdisp
+#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl>  <dbl>  <dbl>
+#> 1 1       1         cnn    26.2    -0.0377    -0.143  36.9 -1.60  0.0893
+#> 2 1       2         cnn    23.3    -0.206     -0.122  40.6 -0.632 0.193 
+#> 3 1       3         cnn    29.6    NA         NA      29.6 NA     0     
 #> 
 #> $predicted_part
 #> # A tibble: 150 × 4
 #>    replica partition observed predicted
 #>    <chr>   <chr>        <dbl>     <dbl>
-#>  1 1       1             10        2.85
-#>  2 1       1             10        3.23
-#>  3 1       1             15        5.68
-#>  4 1       1             13.3      9.08
-#>  5 1       1             40       10.1 
-#>  6 1       1             80        7.91
-#>  7 1       1             30        7.24
-#>  8 1       1             30       10.7 
-#>  9 1       1             40        9.23
-#> 10 1       1             90       11.4 
+#>  1 1       1             10       9.14 
+#>  2 1       1             10       5.60 
+#>  3 1       1             15       2.06 
+#>  4 1       1             13.3     6.85 
+#>  5 1       1             40       3.53 
+#>  6 1       1             80       4.28 
+#>  7 1       1             30       5.93 
+#>  8 1       1             30       2.31 
+#>  9 1       1             40       5.47 
+#> 10 1       1             90       0.192
 #> # ℹ 140 more rows
 #> 
 #> $metadata
@@ -350,7 +352,7 @@ mcnn
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-10-21 13:39:05 PDT"
+#> [1] "2026-12-01 11:11:44 PST"
 #> 
 #> $metadata$lr
 #> [1] 0.01
@@ -369,7 +371,7 @@ mcnn
 #>     loop_fun: function (group, param, g, p) 
 #>     step: function (closure = NULL) 
 #>     clone: function (deep = FALSE) 
-#>   Parent env: <environment: 0x6efb33e00>
+#>   Parent env: <environment: 0x7966a33c78>
 #>   Locked objects: FALSE
 #>   Locked class: FALSE
 #>   Portable: TRUE

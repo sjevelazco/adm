@@ -253,6 +253,6 @@ one_arch <- generate_dnn_architecture(
 #>  n_epochs = 3
 #>  patience = 2 and 2
 #>  batch_size = 32
-#>  arch = 2 layers with 6->6 neurons 
+#>  arch = 3 layers with 12->12->12 neurons 
 # }
 ```
