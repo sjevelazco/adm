@@ -23,3 +23,13 @@ test_that("model_selection returns one optimal combination", {
   expect_equal(res$optimal_combination$comb_id, "comb_3")
   expect_equal(nrow(res$all_combinations), 4)
 })
+
+test_that("model_selection gives an informative error when metrics are NA", {
+  hc <- data.frame(
+    comb_id = paste0("comb_", 1:2),
+    size = c(4, 8),
+    corr_pear_mean = NA_real_,
+    mae_mean = c(21, 22)
+  )
+  expect_error(model_selection(hc, c("corr_pear", "mae")), "performance metrics are NA")
+})

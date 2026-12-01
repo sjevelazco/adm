@@ -9,6 +9,8 @@
 -  `T` was replaced by `TRUE` in the code and examples.
 
 ## Bug fixes
+-  The `fit_abund_net` and `tune_abund_net` examples now scale the predictors; with unscaled data the networks often predicted a constant value, which made the `tune_abund_net` example fail at random.
+-  The `tune_abund_*` functions now give an informative error, instead of `subscript out of bounds`, when no hyper-parameter combination can be selected because the performance metrics are `NA`.
 -  `fit_abund_qrf` now works when a partition is used; it was calling the internal result wrapper with an outdated argument order. Without a partition it now also returns `predictors` and `metadata`, as the other `fit_abund_*` functions do.
 -  `fit_abund_glm` and `fit_abund_gam` no longer fail when `hold_out_set` is used (`object 'train_set' not found`).
 -  `fit_abund_net` no longer fails when `hold_out_set` is used (nnet predictions require `type = "raw"`).

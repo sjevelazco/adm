@@ -50,6 +50,14 @@ model_selection <- function(hyper_combinations, metrics) {
   }
 
 
+  if (nrow(hyper_combinations) == 0) {
+    stop(
+      "No hyper-parameter combination could be selected because the performance metrics are NA. ",
+      "This usually happens when models predict a constant value; ",
+      "check your data (e.g., scale the predictors) or the hyper-parameter grid."
+    )
+  }
+
   selected_comb <- hyper_combinations$comb_id[1]
 
   # not_selected_combinations <- not_selected_combinations %>%
