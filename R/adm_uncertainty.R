@@ -100,7 +100,6 @@ adm_uncertainty <- function(
   # ) %dopar% {
   r_list <- list()
   for (ii in 1:iteration) {
-
     # Bootstrap sample
     db <- training_data %>%
       mutate(

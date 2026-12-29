@@ -156,7 +156,6 @@ fit_abund_xgb <-
 
     # Fit models
     if (is.null(partition) || !any(nzchar(partition, keepNA = FALSE))) {
-
       full_train <- list(
         data = stats::model.matrix(~ . - 1, data = data[, c(predictors, predictors_f)]),
         target = data[, response]

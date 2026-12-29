@@ -65,78 +65,77 @@ Fit and validate Deep Neural Network model with exploration of hyper-parameters 
 \examples{
 \donttest{
 if (torch::torch_is_installed()) {
-require(dplyr)
+  require(dplyr)
 
-# Database with species abundance and x and y coordinates
-data("sppabund")
+  # Database with species abundance and x and y coordinates
+  data("sppabund")
 
-# Select data for a single species
-some_sp <- sppabund \%>\%
-  dplyr::filter(species == "Species one") \%>\%
-  dplyr::select(-.part2, -.part3)
+  # Select data for a single species
+  some_sp <- sppabund \%>\%
+    dplyr::filter(species == "Species one") \%>\%
+    dplyr::select(-.part2, -.part3)
 
-# Explore response variables
-some_sp$ind_ha \%>\% range()
-some_sp$ind_ha \%>\% hist()
+  # Explore response variables
+  some_sp$ind_ha \%>\% range()
+  some_sp$ind_ha \%>\% hist()
 
-# Here we balance number of absences
-some_sp <-
-  balance_dataset(some_sp, response = "ind_ha", absence_ratio = 0.2)
+  # Here we balance number of absences
+  some_sp <-
+    balance_dataset(some_sp, response = "ind_ha", absence_ratio = 0.2)
 
-# A small subset keeps this example fast
-set.seed(1)
-some_sp <- some_sp[sort(sample(nrow(some_sp), 120)), ]
+  # A small subset keeps this example fast
+  set.seed(1)
+  some_sp <- some_sp[sort(sample(nrow(some_sp), 120)), ]
 
-# Generate some architectures
-many_archs <- generate_arch_list(
-  type = "dnn",
-  number_of_features = 3,
-  number_of_outputs = 1,
-  n_layers = c(2, 3),
-  n_neurons = c(6, 12),
-  batch_norm = FALSE
-) \%>\% select_arch_list(
-  type = c("dnn"),
-  method = "percentile",
-  n_samples = 1,
-  min_max = TRUE
-)
+  # Generate some architectures
+  many_archs <- generate_arch_list(
+    type = "dnn",
+    number_of_features = 3,
+    number_of_outputs = 1,
+    n_layers = c(2, 3),
+    n_neurons = c(6, 12),
+    batch_norm = FALSE
+  ) \%>\% select_arch_list(
+    type = c("dnn"),
+    method = "percentile",
+    n_samples = 1,
+    min_max = TRUE
+  )
 
-# Create a grid
-# Obs.: the grid is tested with every architecture, thus it can get very large.
-dnn_grid <- expand.grid(
-  learning_rate = 0.001,
-  n_epochs = 3,
-  batch_size = c(32),
-  validation_patience = 2,
-  fitting_patience = 2,
-  stringsAsFactors = FALSE
-)
+  # Create a grid
+  # Obs.: the grid is tested with every architecture, thus it can get very large.
+  dnn_grid <- expand.grid(
+    learning_rate = 0.001,
+    n_epochs = 3,
+    batch_size = c(32),
+    validation_patience = 2,
+    fitting_patience = 2,
+    stringsAsFactors = FALSE
+  )
 
-# Tune a DNN model
-tuned_dnn <- tune_abund_dnn(
-  data = some_sp,
-  response = "ind_ha",
-  predictors = c("bio12", "elevation", "sand"),
-  partition = ".part1",
-  predict_part = TRUE,
-  metrics = c("corr_pear", "mae"),
-  grid = dnn_grid,
-  architectures = many_archs,
-  n_cores = 1
-)
+  # Tune a DNN model
+  tuned_dnn <- tune_abund_dnn(
+    data = some_sp,
+    response = "ind_ha",
+    predictors = c("bio12", "elevation", "sand"),
+    partition = ".part1",
+    predict_part = TRUE,
+    metrics = c("corr_pear", "mae"),
+    grid = dnn_grid,
+    architectures = many_archs,
+    n_cores = 1
+  )
 
-tuned_dnn
+  tuned_dnn
 
-# It is also possible to use a only one architecture
-one_arch <- generate_dnn_architecture(
-  number_of_features = 3,
-  number_of_outputs = 1,
-  number_of_hidden_layers = 3,
-  hidden_layers_size = c(4, 8, 4),
-  batch_norm = FALSE
-)
-
+  # It is also possible to use a only one architecture
+  one_arch <- generate_dnn_architecture(
+    number_of_features = 3,
+    number_of_outputs = 1,
+    number_of_hidden_layers = 3,
+    hidden_layers_size = c(4, 8, 4),
+    batch_norm = FALSE
+  )
 }
 }
 }

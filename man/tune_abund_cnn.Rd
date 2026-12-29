@@ -80,96 +80,95 @@ Fit and validate Convolutional Neural Network with exploration of hyper-paramete
 \examples{
 \donttest{
 if (torch::torch_is_installed()) {
-require(dplyr)
+  require(dplyr)
 
-# Database with species abundance and x and y coordinates
-data("sppabund")
+  # Database with species abundance and x and y coordinates
+  data("sppabund")
 
-# Select data for a single species
-some_sp <- sppabund \%>\%
-  dplyr::filter(species == "Species one") \%>\%
-  dplyr::select(-.part2, -.part3)
+  # Select data for a single species
+  some_sp <- sppabund \%>\%
+    dplyr::filter(species == "Species one") \%>\%
+    dplyr::select(-.part2, -.part3)
 
-# Explore response variables
-some_sp$ind_ha \%>\% range()
-some_sp$ind_ha \%>\% hist()
+  # Explore response variables
+  some_sp$ind_ha \%>\% range()
+  some_sp$ind_ha \%>\% hist()
 
-# Here we balance number of absences
-some_sp <-
-  balance_dataset(some_sp, response = "ind_ha", absence_ratio = 0.2)
+  # Here we balance number of absences
+  some_sp <-
+    balance_dataset(some_sp, response = "ind_ha", absence_ratio = 0.2)
 
-# A small subset keeps this example fast
-set.seed(1)
-some_sp <- some_sp[sort(sample(nrow(some_sp), 120)), ]
+  # A small subset keeps this example fast
+  set.seed(1)
+  some_sp <- some_sp[sort(sample(nrow(some_sp), 120)), ]
 
-# Generate some architectures
-many_archs <- generate_arch_list(
-  type = "cnn",
-  number_of_features = 3,
-  number_of_outputs = 1,
-  n_layers = 2,
-  n_neurons = c(4, 8),
-  sample_size = c(5, 5),
-  number_of_fc_layers = c(1), # fully connected layers
-  fc_layers_size = c(8),
-  conv_layers_kernel = 3,
-  conv_layers_stride = 1,
-  conv_layers_padding = 0,
-  batch_norm = FALSE
-) \%>\% select_arch_list(
-  type = c("cnn"),
-  method = "percentile",
-  n_samples = 1,
-  min_max = TRUE
-)
+  # Generate some architectures
+  many_archs <- generate_arch_list(
+    type = "cnn",
+    number_of_features = 3,
+    number_of_outputs = 1,
+    n_layers = 2,
+    n_neurons = c(4, 8),
+    sample_size = c(5, 5),
+    number_of_fc_layers = c(1), # fully connected layers
+    fc_layers_size = c(8),
+    conv_layers_kernel = 3,
+    conv_layers_stride = 1,
+    conv_layers_padding = 0,
+    batch_norm = FALSE
+  ) \%>\% select_arch_list(
+    type = c("cnn"),
+    method = "percentile",
+    n_samples = 1,
+    min_max = TRUE
+  )
 
-# Create a grid
-# Obs.: the grid is tested with every architecture, thus it can get very large.
-cnn_grid <- expand.grid(
-  learning_rate = 0.001,
-  n_epochs = 3,
-  batch_size = c(32),
-  validation_patience = 2,
-  fitting_patience = 2,
-  stringsAsFactors = FALSE
-)
+  # Create a grid
+  # Obs.: the grid is tested with every architecture, thus it can get very large.
+  cnn_grid <- expand.grid(
+    learning_rate = 0.001,
+    n_epochs = 3,
+    batch_size = c(32),
+    validation_patience = 2,
+    fitting_patience = 2,
+    stringsAsFactors = FALSE
+  )
 
-# Tune a cnn model
-tuned_cnn <- tune_abund_cnn(
-  data = some_sp,
-  response = "ind_ha",
-  predictors = c("bio12", "elevation", "sand"),
-  partition = ".part1",
-  predict_part = TRUE,
-  metrics = c("corr_pear", "mae"),
-  grid = cnn_grid,
-  rasters = system.file("external/envar.tif", package = "adm"),
-  x = "x",
-  y = "y",
-  sample_size = c(5, 5),
-  architectures = many_archs,
-  n_cores = 1
-)
-tuned_cnn
+  # Tune a cnn model
+  tuned_cnn <- tune_abund_cnn(
+    data = some_sp,
+    response = "ind_ha",
+    predictors = c("bio12", "elevation", "sand"),
+    partition = ".part1",
+    predict_part = TRUE,
+    metrics = c("corr_pear", "mae"),
+    grid = cnn_grid,
+    rasters = system.file("external/envar.tif", package = "adm"),
+    x = "x",
+    y = "y",
+    sample_size = c(5, 5),
+    architectures = many_archs,
+    n_cores = 1
+  )
+  tuned_cnn
 
-# It is also possible to use a only one architecture
-one_arch <- generate_cnn_architecture(
-  number_of_features = 3,
-  number_of_outputs = 1,
-  sample_size = c(5, 5),
-  number_of_conv_layers = 2,
-  conv_layers_size = c(4, 8),
-  conv_layers_kernel = 3,
-  conv_layers_stride = 1,
-  conv_layers_padding = 0,
-  number_of_fc_layers = 1,
-  fc_layers_size = c(8),
-  pooling = NULL,
-  batch_norm = FALSE,
-  dropout = 0,
-  verbose = FALSE
-)
-
+  # It is also possible to use a only one architecture
+  one_arch <- generate_cnn_architecture(
+    number_of_features = 3,
+    number_of_outputs = 1,
+    sample_size = c(5, 5),
+    number_of_conv_layers = 2,
+    conv_layers_size = c(4, 8),
+    conv_layers_kernel = 3,
+    conv_layers_stride = 1,
+    conv_layers_padding = 0,
+    number_of_fc_layers = 1,
+    fc_layers_size = c(8),
+    pooling = NULL,
+    batch_norm = FALSE,
+    dropout = 0,
+    verbose = FALSE
+  )
 }
 }
 }
