@@ -193,7 +193,7 @@ tuned_xgb <- tune_abund_xgb(
 #> -- Partition number 2/3
 #> -- Partition number 3/3
 #> The best model was achieved with: 
-#>  max_depth = 4
+#>  max_depth = 6
 #>  learning_rate = 0.3
 #>  min_split_loss = 1
 #>  colsample_bytree = 1
@@ -213,7 +213,7 @@ tuned_xgb
 #>             train_observer, nrounds)), evals = fm_evals, verbose = 0, 
 #>     early_stopping_rounds = fm_early_stopping)
 #> # of features: 3 
-#> # of rounds:  6 
+#> # of rounds:  2 
 #> 
 #> $predictors
 #> # A tibble: 1 × 5
@@ -225,32 +225,32 @@ tuned_xgb
 #> # A tibble: 1 × 13
 #>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean
 #>   <chr>    <dbl>  <dbl>           <dbl>         <dbl>          <dbl>
-#> 1 xgb       18.8   2.25           0.335         0.101          0.270
+#> 1 xgb       19.9   2.09           0.162         0.116          0.167
 #> # ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,
 #> #   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>
 #> 
 #> $performance_part
 #> # A tibble: 3 × 9
-#>   replica partition model   mae corr_spear corr_pear  inter slope pdisp
-#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl>  <dbl> <dbl> <dbl>
-#> 1 1       1         xgb    16.3      0.447     0.351  8.24  0.516 0.681
-#> 2 1       2         xgb    20.0      0.252     0.157 -0.746 1.22  0.128
-#> 3 1       3         xgb    20.3      0.305     0.304  5.37  0.852 0.356
+#>   replica partition model   mae corr_spear corr_pear inter slope pdisp
+#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl> <dbl> <dbl>
+#> 1 1       1         xgb    17.6     0.0544    0.183   4.54 0.675 0.271
+#> 2 1       2         xgb    21.4     0.149     0.0531 21.4  0.218 0.243
+#> 3 1       3         xgb    20.8     0.284     0.265   8.49 0.680 0.390
 #> 
 #> $predicted_part
 #> # A tibble: 200 × 4
 #>    replica partition observed predicted
 #>    <chr>   <chr>        <dbl>     <dbl>
-#>  1 1       1               50      15.3
-#>  2 1       1               30      23.3
-#>  3 1       1               10      11.6
-#>  4 1       1               10      11.9
-#>  5 1       1               10      18.4
-#>  6 1       1               10      29.0
-#>  7 1       1               40      29.0
-#>  8 1       1               10      23.8
-#>  9 1       1               50      50.9
-#> 10 1       1               20      26.3
+#>  1 1       1               50      19.6
+#>  2 1       1               30      19.6
+#>  3 1       1               10      19.8
+#>  4 1       1               10      23.4
+#>  5 1       1               10      23.4
+#>  6 1       1               10      35.0
+#>  7 1       1               40      35.0
+#>  8 1       1               10      26.6
+#>  9 1       1               50      26.6
+#> 10 1       1               20      26.6
 #> # ℹ 190 more rows
 #> 
 #> $metadata
@@ -261,7 +261,7 @@ tuned_xgb
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-12-01 11:13:34 PST"
+#> [1] "2026-12-29 12:31:35 PST"
 #> 
 #> $metadata$evals
 #> NULL
@@ -270,14 +270,14 @@ tuned_xgb
 #> NULL
 #> 
 #> $metadata$boosted_rounds
-#> [1] 6
+#> [1] 2
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$objective
 #> [1] "reg:squarederror"
 #> 
 #> $metadata$hyperparameters$max_depth
-#> [1] 4
+#> [1] 6
 #> 
 #> $metadata$hyperparameters$learning_rate
 #> [1] 0.3
@@ -301,13 +301,13 @@ tuned_xgb
 #> 
 #> $optimal_combination
 #>   comb_id nrounds max_depth learning_rate min_split_loss colsample_bytree
-#> 1  comb_1      20         4           0.3              1                1
-#>   min_child_weight subsample model mae_mean   mae_sd corr_spear_mean
-#> 1                1       0.5   xgb 18.84852 2.248879       0.3347634
+#> 3  comb_3      20         6           0.3              1                1
+#>   min_child_weight subsample model mae_mean  mae_sd corr_spear_mean
+#> 3                1       0.5   xgb 19.93767 2.08679       0.1624463
 #>   corr_spear_sd corr_pear_mean corr_pear_sd inter_mean inter_sd slope_mean
-#> 1      0.100886      0.2704106    0.1012932   4.288793  4.58946  0.8642933
-#>    slope_sd pdisp_mean  pdisp_sd
-#> 1 0.3548474  0.3882691 0.2778048
+#> 3     0.1155522      0.1671894    0.1069545   11.48183 8.832611  0.5243059
+#>   slope_sd pdisp_mean   pdisp_sd
+#> 3 0.264932  0.3016824 0.07802998
 #> 
 #> $all_combinations
 #>   comb_id nrounds max_depth learning_rate min_split_loss colsample_bytree
@@ -316,20 +316,20 @@ tuned_xgb
 #> 3  comb_3      20         6           0.3              1                1
 #> 4  comb_4      50         6           0.3              1                1
 #>   min_child_weight subsample model mae_mean   mae_sd corr_spear_mean
-#> 1                1       0.5   xgb 18.84852 2.248879       0.3347634
-#> 2                1       0.5   xgb 18.84852 2.248879       0.3347634
-#> 3                1       0.5   xgb 18.96445 1.562524       0.2959097
-#> 4                1       0.5   xgb 18.96445 1.562524       0.2959097
-#>   corr_spear_sd corr_pear_mean corr_pear_sd inter_mean inter_sd slope_mean
-#> 1    0.10088596      0.2704106   0.10129324   4.288793 4.589460  0.8642933
-#> 2    0.10088596      0.2704106   0.10129324   4.288793 4.589460  0.8642933
-#> 3    0.07211257      0.2622203   0.06668522   1.918096 6.179646  0.9557730
-#> 4    0.07211257      0.2622203   0.06668522   1.918096 6.179646  0.9557730
+#> 1                1       0.5   xgb 19.76992 1.423386       0.1959101
+#> 2                1       0.5   xgb 19.76992 1.423386       0.1959101
+#> 3                1       0.5   xgb 19.93767 2.086790       0.1624463
+#> 4                1       0.5   xgb 19.93767 2.086790       0.1624463
+#>   corr_spear_sd corr_pear_mean corr_pear_sd inter_mean  inter_sd slope_mean
+#> 1     0.2007623      0.1318143    0.1979663   14.72137 24.327133  0.3791614
+#> 2     0.2007623      0.1318143    0.1979663   14.72137 24.327133  0.3791614
+#> 3     0.1155522      0.1671894    0.1069545   11.48183  8.832611  0.5243059
+#> 4     0.1155522      0.1671894    0.1069545   11.48183  8.832611  0.5243059
 #>    slope_sd pdisp_mean   pdisp_sd
-#> 1 0.3548474  0.3882691 0.27780481
-#> 2 0.3548474  0.3882691 0.27780481
-#> 3 0.2434039  0.2779032 0.06514593
-#> 4 0.2434039  0.2779032 0.06514593
+#> 1 0.9561846  0.2459282 0.11497285
+#> 2 0.9561846  0.2459282 0.11497285
+#> 3 0.2649320  0.3016824 0.07802998
+#> 4 0.2649320  0.3016824 0.07802998
 #> 
 # }
 ```

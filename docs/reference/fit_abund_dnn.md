@@ -146,55 +146,55 @@ A list object with:
 ``` r
 # \donttest{
 if (torch::torch_is_installed()) {
-require(dplyr)
+  require(dplyr)
 
-# Database with species abundance and x and y coordinates
-data("sppabund")
+  # Database with species abundance and x and y coordinates
+  data("sppabund")
 
-# Extract data for a single species
-some_sp <- sppabund %>%
-  dplyr::filter(species == "Species one") %>%
-  dplyr::select(-.part2, -.part3)
+  # Extract data for a single species
+  some_sp <- sppabund %>%
+    dplyr::filter(species == "Species one") %>%
+    dplyr::select(-.part2, -.part3)
 
-# Explore reponse variables
-some_sp$ind_ha %>% range()
-some_sp$ind_ha %>% hist()
+  # Explore reponse variables
+  some_sp$ind_ha %>% range()
+  some_sp$ind_ha %>% hist()
 
-# Here we balance number of absences
-some_sp <-
-  balance_dataset(some_sp, response = "ind_ha", absence_ratio = 0.2)
+  # Here we balance number of absences
+  some_sp <-
+    balance_dataset(some_sp, response = "ind_ha", absence_ratio = 0.2)
 
-# A small subset keeps this example fast
-set.seed(1)
-some_sp <- some_sp[sort(sample(nrow(some_sp), 150)), ]
+  # A small subset keeps this example fast
+  set.seed(1)
+  some_sp <- some_sp[sort(sample(nrow(some_sp), 150)), ]
 
-# Generate a architecture
-dnn_arch <- generate_dnn_architecture(
-  number_of_features = 3,
-  number_of_outputs = 1,
-  number_of_hidden_layers = 3,
-  hidden_layers_size = c(4, 8, 4),
-  batch_norm = FALSE
-)
+  # Generate a architecture
+  dnn_arch <- generate_dnn_architecture(
+    number_of_features = 3,
+    number_of_outputs = 1,
+    number_of_hidden_layers = 3,
+    hidden_layers_size = c(4, 8, 4),
+    batch_norm = FALSE
+  )
 
-# Fit a NET model
-mdnn <- fit_abund_dnn(
-  data = some_sp,
-  response = "ind_ha",
-  predictors = c("bio12", "elevation", "sand"),
-  predictors_f = NULL,
-  partition = ".part1",
-  learning_rate = 0.01,
-  n_epochs = 3,
-  batch_size = 32,
-  validation_patience = 2,
-  fitting_patience = 5,
-  custom_architecture = dnn_arch,
-  verbose = FALSE,
-  predict_part = TRUE
-)
+  # Fit a NET model
+  mdnn <- fit_abund_dnn(
+    data = some_sp,
+    response = "ind_ha",
+    predictors = c("bio12", "elevation", "sand"),
+    predictors_f = NULL,
+    partition = ".part1",
+    learning_rate = 0.01,
+    n_epochs = 3,
+    batch_size = 32,
+    validation_patience = 2,
+    fitting_patience = 5,
+    custom_architecture = dnn_arch,
+    verbose = FALSE,
+    predict_part = TRUE
+  )
 
-mdnn
+  mdnn
 }
 
 #> Warning: Some torch operators might not yet be implemented for the MPS device. A
@@ -249,14 +249,14 @@ mdnn
 #> $model
 #> A `luz_module_fitted`
 #> ── Time ────────────────────────────────────────────────────────────────────────
-#> • Total time: 239ms
-#> • Avg time per training epoch: 79ms
+#> • Total time: 240ms
+#> • Avg time per training epoch: 80ms
 #> 
 #> ── Results ─────────────────────────────────────────────────────────────────────
 #> Metrics observed in the last epoch.
 #> 
 #> ℹ Training:
-#> loss: 23.8774
+#> loss: 24.1869
 #> 
 #> ── Model ───────────────────────────────────────────────────────────────────────
 #> An `nn_module` containing 97 parameters.
@@ -277,32 +277,32 @@ mdnn
 #> # A tibble: 1 × 13
 #>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean
 #>   <chr>    <dbl>  <dbl>           <dbl>         <dbl>          <dbl>
-#> 1 dnn       26.3   2.65          -0.206         0.128        -0.0661
+#> 1 dnn       25.0   4.33          0.0267        0.0828        -0.0314
 #> # ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,
 #> #   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>
 #> 
 #> $performance_part
 #> # A tibble: 3 × 9
-#>   replica partition model   mae corr_spear corr_pear inter  slope   pdisp
-#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl>  <dbl>   <dbl>
-#> 1 1       1         dnn    24.3    -0.0587   -0.0883  35.1 -0.584 0.151  
-#> 2 1       2         dnn    25.4    -0.274     0.102   29.3 12.6   0.00807
-#> 3 1       3         dnn    29.3    -0.286    -0.212   66.2 -3.10  0.0682 
+#>   replica partition model   mae corr_spear corr_pear inter  slope  pdisp
+#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl>  <dbl>  <dbl>
+#> 1 1       1         dnn    23.3     0.104     0.0540  21.8  0.553 0.0976
+#> 2 1       2         dnn    21.8     0.0374   -0.109   35.8 -1.60  0.0683
+#> 3 1       3         dnn    29.9    -0.0609   -0.0390  39.0 -0.326 0.120 
 #> 
 #> $predicted_part
 #> # A tibble: 150 × 4
 #>    replica partition observed predicted
 #>    <chr>   <chr>        <dbl>     <dbl>
-#>  1 1       1             10       17.3 
-#>  2 1       1             10       18.3 
-#>  3 1       1             15       16.1 
-#>  4 1       1             13.3      9.48
-#>  5 1       1             40       20.7 
-#>  6 1       1             80       11.3 
-#>  7 1       1             30       11.3 
-#>  8 1       1             30       11.2 
-#>  9 1       1             40       11.5 
-#> 10 1       1             90       11.7 
+#>  1 1       1             10       12.0 
+#>  2 1       1             10       11.4 
+#>  3 1       1             15       10.4 
+#>  4 1       1             13.3      3.46
+#>  5 1       1             40       16.3 
+#>  6 1       1             80        8.27
+#>  7 1       1             30        8.03
+#>  8 1       1             30        7.99
+#>  9 1       1             40        8.18
+#> 10 1       1             90        8.36
 #> # ℹ 140 more rows
 #> 
 #> $metadata
@@ -313,7 +313,7 @@ mdnn
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-12-01 11:11:46 PST"
+#> [1] "2026-12-29 12:29:52 PST"
 #> 
 #> $metadata$network
 #> <neural_net> object generator
@@ -325,7 +325,7 @@ mdnn
 #>     clone: function (deep = FALSE, ..., replace_values = TRUE) 
 #>   Private:
 #>     .__clone_r6__: function (deep = FALSE) 
-#>   Parent env: <environment: 0x7974d0d0a8>
+#>   Parent env: <environment: 0x7913b86a18>
 #>   Locked objects: FALSE
 #>   Locked class: FALSE
 #>   Portable: TRUE
@@ -357,7 +357,7 @@ mdnn
 #>     loop_fun: function (group, param, g, p) 
 #>     step: function (closure = NULL) 
 #>     clone: function (deep = FALSE) 
-#>   Parent env: <environment: 0x7966a33c78>
+#>   Parent env: <environment: 0x78f47281c8>
 #>   Locked objects: FALSE
 #>   Locked class: FALSE
 #>   Portable: TRUE
@@ -372,7 +372,7 @@ mdnn
 #>     clone: function (deep = FALSE, ..., replace_values = TRUE) 
 #>   Private:
 #>     .__clone_r6__: function (deep = FALSE) 
-#>   Parent env: <environment: 0x7967150c80>
+#>   Parent env: <environment: 0x78f48cac80>
 #>   Locked objects: FALSE
 #>   Locked class: FALSE
 #>   Portable: TRUE

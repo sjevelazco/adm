@@ -194,11 +194,11 @@ mnet
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-12-01 11:11:53 PST"
+#> [1] "2026-12-29 12:30:01 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12_zscore + elevation_zscore + sand_zscore + eco
-#> <environment: 0x797188ca50>
+#> <environment: 0x790d806f20>
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$size

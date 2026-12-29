@@ -207,11 +207,11 @@ msvm
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-12-01 11:11:55 PST"
+#> [1] "2026-12-29 12:30:03 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ bio12 + elevation + sand + eco
-#> <environment: 0x798a8fe5f0>
+#> <environment: 0x7905426cf0>
 #> 
 #> $metadata$type
 #> [1] "eps-svr"

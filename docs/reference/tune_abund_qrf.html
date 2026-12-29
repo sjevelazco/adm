@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">adm</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -191,7 +191,7 @@ In case one or more hyperparameters are provided, the function will complete the
 <span class="r-msg co"><span class="r-pr">#&gt;</span> -- Partition number 2/3</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> -- Partition number 3/3</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> The best model was achieved with: </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span>  mtry = 2 and ntree = 100</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  mtry = 3 and ntree = 50</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">tuned_raf</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $model</span>
@@ -199,11 +199,11 @@ In case one or more hyperparameters are provided, the function will complete the
 <span class="r-out co"><span class="r-pr">#&gt;</span> Call:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  randomForest(formula = formula1, data = data, mtry = mtry, ntree = ntree,      importance = FALSE) </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                Type of random forest: regression</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                      Number of trees: 100</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> No. of variables tried at each split: 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                      Number of trees: 50</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> No. of variables tried at each split: 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           Mean of squared residuals: 707.0375</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                     % Var explained: 7.23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           Mean of squared residuals: 738.8588</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                     % Var explained: 3.05</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $predictors</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 6</span></span>
@@ -215,32 +215,32 @@ In case one or more hyperparameters are provided, the function will complete the
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 13</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> raf       19.6  0.809           0.321         0.169          0.243</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> raf       20.0   1.12           0.303         0.193          0.217</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 7 more variables: corr_pear_sd &lt;dbl&gt;, inter_mean &lt;dbl&gt;, inter_sd &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   slope_mean &lt;dbl&gt;, slope_sd &lt;dbl&gt;, pdisp_mean &lt;dbl&gt;, pdisp_sd &lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $performance_part</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 3 × 9</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   replica partition model   mae corr_spear corr_pear  inter  slope pdisp</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 1       1         raf    19.2      0.398    0.336   9.25  0.384  0.875</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> 1       2         raf    20.5      0.127    0.018<span style="text-decoration: underline;">0</span> 26.7   0.050<span style="text-decoration: underline;">0</span> 0.360</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> 1       3         raf    19.0      0.437    0.375   0.325 1.13   0.333</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   replica partition model   mae corr_spear corr_pear inter   slope pdisp</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 1       1         raf    19.5     0.414     0.333   9.18  0.379  0.879</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> 1       2         raf    21.3     0.080<span style="text-decoration: underline;">1</span>   -<span style="color: #BB0000;">0.027</span><span style="color: #BB0000; text-decoration: underline;">7</span> 29.4  -<span style="color: #BB0000;">0.064</span><span style="color: #BB0000; text-decoration: underline;">9</span> 0.426</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> 1       3         raf    19.3     0.414     0.346   2.67  0.997  0.347</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $predicted_part</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 200 × 4</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    replica partition observed predicted</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 1       1               50      39.8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 1       1               30      33.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 1       1               10      13.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 1       1               10      13.6</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 1       1               10      18.9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 1       1               10      33.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 1       1               40      36.9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 1       1               10      27.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 1       1               50      44.9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 1       1               20      31.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 1       1               50      50.6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 1       1               30      47.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 1       1               10      16.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 1       1               10      16.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 1       1               10      18.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 1       1               10      43.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 1       1               40      39.8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 1       1               10      25.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 1       1               50      45.6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 1       1               20      34.0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 190 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $metadata</span>
@@ -251,21 +251,21 @@ In case one or more hyperparameters are provided, the function will complete the
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "R version 4.6.1 (2026-06-24)"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$run_date</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-01 11:13:24 PST"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-29 12:31:25 PST"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$formula</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ind_ha ~ bio12 + elevation + sand + eco</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x79704a82e0&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x790d7ef460&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$importance</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$hyperparameters</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$hyperparameters$mtry</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$hyperparameters$ntree</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 50</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $metadata$source_function</span>
@@ -273,29 +273,29 @@ In case one or more hyperparameters are provided, the function will complete the
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $optimal_combination</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   comb_id mtry ntree model mae_mean    mae_sd corr_spear_mean corr_spear_sd</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  comb_3    2   100   raf 19.13268 0.5864715       0.3619128      0.144915</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   comb_id mtry ntree model mae_mean   mae_sd corr_spear_mean corr_spear_sd</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  comb_2    3    50   raf 19.65962 1.132569       0.3217506     0.1529907</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   corr_pear_mean corr_pear_sd inter_mean inter_sd slope_mean  slope_sd</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3      0.2808362    0.1739881   9.009066  13.4935  0.6524305 0.5907098</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      0.2548503    0.2013532   10.73801 14.66184  0.5650042 0.5955459</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   pdisp_mean  pdisp_sd</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.5120321 0.2978987</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.5235539 0.2639232</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $all_combinations</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   comb_id mtry ntree model mae_mean    mae_sd corr_spear_mean corr_spear_sd</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  comb_1    2    50   raf 19.71475 1.1647002       0.3066429     0.1227777</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  comb_2    3    50   raf 20.12145 0.9845544       0.2776492     0.1637781</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  comb_3    2   100   raf 19.13268 0.5864715       0.3619128     0.1449150</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  comb_4    3   100   raf 19.38091 1.3802609       0.3331617     0.1508366</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  comb_1    2    50   raf 19.43084 1.1076390       0.3312129     0.1760947</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  comb_2    3    50   raf 19.65962 1.1325695       0.3217506     0.1529907</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  comb_3    2   100   raf 19.48830 0.8708272       0.3239405     0.1620943</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  comb_4    3   100   raf 19.60670 1.0953348       0.3084498     0.1736022</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   corr_pear_mean corr_pear_sd inter_mean inter_sd slope_mean  slope_sd</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1      0.2182751    0.1663740  12.692807 12.14811  0.4902388 0.4712930</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2      0.2130042    0.2066355  13.839941 13.44106  0.4240080 0.4836241</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3      0.2808362    0.1739881   9.009066 13.49350  0.6524305 0.5907098</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4      0.2541784    0.2068606  10.821579 14.79209  0.5621626 0.5944748</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1      0.2460652    0.1776850   11.24470 12.88903  0.5411146 0.5037253</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      0.2548503    0.2013532   10.73801 14.66184  0.5650042 0.5955459</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3      0.2444254    0.2026207   11.00198 14.64781  0.5409119 0.5634837</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4      0.2378915    0.2305348   12.09953 15.64403  0.4987351 0.6075130</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   pdisp_mean  pdisp_sd</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.4863182 0.2171073</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.5359699 0.2531615</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.5120321 0.2978987</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.5159222 0.2610838</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.5016343 0.2481253</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.5235539 0.2639232</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.4988171 0.2727557</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.5217854 0.2556903</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

@@ -1,5 +1,11 @@
 # Changelog
 
+## adm 0.5.1
+
+- The package title was shortened to less than 65 characters, as
+  requested by CRAN.
+- Minor updates in some functions documentation.
+
 ## adm 0.5.0
 
 ### Changes after CRAN review

@@ -166,72 +166,72 @@ A list object with:
 ``` r
 # \donttest{
 if (torch::torch_is_installed()) {
-require(terra)
-require(dplyr)
+  require(terra)
+  require(dplyr)
 
-# Database with species abundance and x and y coordinates
-data("sppabund")
+  # Database with species abundance and x and y coordinates
+  data("sppabund")
 
-# Extract data for a single species
-some_sp <- sppabund %>%
-  dplyr::filter(species == "Species one") %>%
-  dplyr::select(-.part2, -.part3)
+  # Extract data for a single species
+  some_sp <- sppabund %>%
+    dplyr::filter(species == "Species one") %>%
+    dplyr::select(-.part2, -.part3)
 
-# Explore reponse variables
-some_sp$ind_ha %>% range()
-some_sp$ind_ha %>% hist()
+  # Explore reponse variables
+  some_sp$ind_ha %>% range()
+  some_sp$ind_ha %>% hist()
 
-# Here we balance number of absences
-some_sp <-
-  balance_dataset(some_sp, response = "ind_ha", absence_ratio = 0.2)
+  # Here we balance number of absences
+  some_sp <-
+    balance_dataset(some_sp, response = "ind_ha", absence_ratio = 0.2)
 
-# A small subset keeps this example fast
-set.seed(1)
-some_sp <- some_sp[sort(sample(nrow(some_sp), 150)), ]
+  # A small subset keeps this example fast
+  set.seed(1)
+  some_sp <- some_sp[sort(sample(nrow(some_sp), 150)), ]
 
-envar <- system.file("external/envar.tif", package = "adm")
-envar <- terra::rast(envar)
+  envar <- system.file("external/envar.tif", package = "adm")
+  envar <- terra::rast(envar)
 
-# Generate an architecture
-cnn_arch <- generate_cnn_architecture(
-  number_of_features = 3,
-  number_of_outputs = 1,
-  sample_size = c(5, 5),
-  number_of_conv_layers = 2,
-  conv_layers_size = c(4, 8),
-  conv_layers_kernel = 3,
-  conv_layers_stride = 1,
-  conv_layers_padding = 0,
-  number_of_fc_layers = 1,
-  fc_layers_size = c(8),
-  pooling = NULL,
-  batch_norm = FALSE,
-  dropout = 0,
-  verbose = FALSE
-)
+  # Generate an architecture
+  cnn_arch <- generate_cnn_architecture(
+    number_of_features = 3,
+    number_of_outputs = 1,
+    sample_size = c(5, 5),
+    number_of_conv_layers = 2,
+    conv_layers_size = c(4, 8),
+    conv_layers_kernel = 3,
+    conv_layers_stride = 1,
+    conv_layers_padding = 0,
+    number_of_fc_layers = 1,
+    fc_layers_size = c(8),
+    pooling = NULL,
+    batch_norm = FALSE,
+    dropout = 0,
+    verbose = FALSE
+  )
 
-# Fit a CNN model
-mcnn <- fit_abund_cnn(
-  data = some_sp,
-  response = "ind_ha",
-  predictors = c("bio12", "elevation", "sand"),
-  predictors_f = NULL,
-  partition = ".part1",
-  x = "x",
-  y = "y",
-  rasters = envar,
-  sample_size = c(5, 5),
-  learning_rate = 0.01,
-  n_epochs = 3,
-  batch_size = 32,
-  validation_patience = 2,
-  fitting_patience = 5,
-  custom_architecture = cnn_arch,
-  verbose = FALSE,
-  predict_part = TRUE
-)
+  # Fit a CNN model
+  mcnn <- fit_abund_cnn(
+    data = some_sp,
+    response = "ind_ha",
+    predictors = c("bio12", "elevation", "sand"),
+    predictors_f = NULL,
+    partition = ".part1",
+    x = "x",
+    y = "y",
+    rasters = envar,
+    sample_size = c(5, 5),
+    learning_rate = 0.01,
+    n_epochs = 3,
+    batch_size = 32,
+    validation_patience = 2,
+    fitting_patience = 5,
+    custom_architecture = cnn_arch,
+    verbose = FALSE,
+    predict_part = TRUE
+  )
 
-mcnn
+  mcnn
 }
 
 #> Warning: Some torch operators might not yet be implemented for the MPS device. A
@@ -276,8 +276,6 @@ mcnn
 #>   `usethis::edit_r_environ()`.
 #> ✖ Using `Sys.setenv()` doesn't work because the env var must be set before R
 #>   starts.
-#> Warning: the standard deviation is zero
-#> Warning: the standard deviation is zero
 #> Warning: Some torch operators might not yet be implemented for the MPS device. A
 #> temporary fix is to set the `PYTORCH_ENABLE_MPS_FALLBACK=1` to use the CPU as a
 #> fall back for those operators:
@@ -288,14 +286,14 @@ mcnn
 #> $model
 #> A `luz_module_fitted`
 #> ── Time ────────────────────────────────────────────────────────────────────────
-#> • Total time: 312ms
-#> • Avg time per training epoch: 103ms
+#> • Total time: 287ms
+#> • Avg time per training epoch: 95ms
 #> 
 #> ── Results ─────────────────────────────────────────────────────────────────────
 #> Metrics observed in the last epoch.
 #> 
 #> ℹ Training:
-#> loss: 25.7714
+#> loss: 23.0463
 #> 
 #> ── Model ───────────────────────────────────────────────────────────────────────
 #> An `nn_module` containing 489 parameters.
@@ -316,32 +314,32 @@ mcnn
 #> # A tibble: 1 × 13
 #>   model mae_mean mae_sd corr_spear_mean corr_spear_sd corr_pear_mean
 #>   <chr>    <dbl>  <dbl>           <dbl>         <dbl>          <dbl>
-#> 1 cnn       26.3   3.14              NA            NA             NA
+#> 1 cnn       24.7   3.34         -0.0499        0.0542        0.00953
 #> # ℹ 7 more variables: corr_pear_sd <dbl>, inter_mean <dbl>, inter_sd <dbl>,
 #> #   slope_mean <dbl>, slope_sd <dbl>, pdisp_mean <dbl>, pdisp_sd <dbl>
 #> 
 #> $performance_part
 #> # A tibble: 3 × 9
-#>   replica partition model   mae corr_spear corr_pear inter  slope  pdisp
-#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl>  <dbl>  <dbl>
-#> 1 1       1         cnn    26.2    -0.0377    -0.143  36.9 -1.60  0.0893
-#> 2 1       2         cnn    23.3    -0.206     -0.122  40.6 -0.632 0.193 
-#> 3 1       3         cnn    29.6    NA         NA      29.6 NA     0     
+#>   replica partition model   mae corr_spear corr_pear inter   slope  pdisp
+#>   <chr>   <chr>     <chr> <dbl>      <dbl>     <dbl> <dbl>   <dbl>  <dbl>
+#> 1 1       1         cnn    26.2    -0.112    -0.137  35.4  -0.586  0.234 
+#> 2 1       2         cnn    20.9    -0.0175   -0.0147 26.5  -0.0926 0.159 
+#> 3 1       3         cnn    27.1    -0.0199    0.180   8.83  3.09   0.0583
 #> 
 #> $predicted_part
 #> # A tibble: 150 × 4
 #>    replica partition observed predicted
 #>    <chr>   <chr>        <dbl>     <dbl>
-#>  1 1       1             10       9.14 
-#>  2 1       1             10       5.60 
-#>  3 1       1             15       2.06 
-#>  4 1       1             13.3     6.85 
-#>  5 1       1             40       3.53 
-#>  6 1       1             80       4.28 
-#>  7 1       1             30       5.93 
-#>  8 1       1             30       2.31 
-#>  9 1       1             40       5.47 
-#> 10 1       1             90       0.192
+#>  1 1       1             10       1.34 
+#>  2 1       1             10      10.4  
+#>  3 1       1             15      10.9  
+#>  4 1       1             13.3    26.2  
+#>  5 1       1             40      12.0  
+#>  6 1       1             80      -0.833
+#>  7 1       1             30      17.0  
+#>  8 1       1             30       2.25 
+#>  9 1       1             40       3.28 
+#> 10 1       1             90      14.9  
 #> # ℹ 140 more rows
 #> 
 #> $metadata
@@ -352,7 +350,7 @@ mcnn
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-12-01 11:11:44 PST"
+#> [1] "2026-12-29 12:29:50 PST"
 #> 
 #> $metadata$lr
 #> [1] 0.01
@@ -371,7 +369,7 @@ mcnn
 #>     loop_fun: function (group, param, g, p) 
 #>     step: function (closure = NULL) 
 #>     clone: function (deep = FALSE) 
-#>   Parent env: <environment: 0x7966a33c78>
+#>   Parent env: <environment: 0x78f47281c8>
 #>   Locked objects: FALSE
 #>   Locked class: FALSE
 #>   Portable: TRUE

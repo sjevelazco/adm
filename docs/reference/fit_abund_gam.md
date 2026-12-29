@@ -255,23 +255,23 @@ mgam
 #> [1] "R version 4.6.1 (2026-06-24)"
 #> 
 #> $metadata$run_date
-#> [1] "2026-12-01 11:11:51 PST"
+#> [1] "2026-12-29 12:29:59 PST"
 #> 
 #> $metadata$formula
 #> ind_ha ~ pb(elevation) + pb(sand) + pb(bio3) + pb(bio12)
-#> <environment: 0x79761e3658>
+#> <environment: 0x7910a0c2e0>
 #> 
 #> $metadata$sigma.formula
 #> ~elevation + bio3 + bio12
-#> <environment: 0x7963421888>
+#> <environment: 0x78f00ffe38>
 #> 
 #> $metadata$nu.formula
 #> ~1
-#> <environment: 0x79761e3658>
+#> <environment: 0x7910a0c2e0>
 #> 
 #> $metadata$tau.formula
 #> ~1
-#> <environment: 0x79761e3658>
+#> <environment: 0x7910a0c2e0>
 #> 
 #> $metadata$hyperparameters
 #> $metadata$hyperparameters$distribution
