@@ -1,7 +1,7 @@
 Package: adm
 Type: Package
-Title: Constructing, Predicting, and Post-Processing Abundance-Based Species Distribution Models
-Version: 0.5.0
+Title: Abundance-Based Species Distribution Modeling
+Version: 0.5.1
 Authors@R: c(person(given = "Admir Cesar", family = "de Oliveira Junior", role = c("aut", "cre"),
            email = "admircjunior@gmail.com",
            comment = c(ORCID = "0000-0002-1946-0475")), 
@@ -49,4 +49,4 @@ Suggests:
 VignetteBuilder:
     knitr, rmarkdown
 Config/testthat/edition: 3
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
