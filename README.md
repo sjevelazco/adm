@@ -1,6 +1,7 @@
 # adm - Abundance-based species distribution models <img src="man/figures/adm_logo.png" align="right" style="height:168px;"/>
 
-[![License](https://img.shields.io/badge/license-GPL%20%28%3E=%203%29-lightgrey.svg?style=flat)](https://www.gnu.org/licenses/gpl-3.0.html) [![R-CMD-check](https://github.com/sjevelazco/adm/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/sjevelazco/adm/actions/workflows/R-CMD-check.yaml) [![Codecov test coverage](https://codecov.io/gh/sjevelazco/adm/graph/badge.svg?token=cKRmbNhn0A)](https://app.codecov.io/gh/sjevelazco/adm) [![](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) [![DOI](https://img.shields.io/badge/DOI-10.1111%2F2041--210X.70074-blue)](https://doi.org/10.1111/2041-210X.70074)
+[![License](https://img.shields.io/badge/license-GPL%20%28%3E=%203%29-lightgrey.svg?style=flat)](https://www.gnu.org/licenses/gpl-3.0.html) [![R-CMD-check](https://github.com/sjevelazco/adm/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/sjevelazco/adm/actions/workflows/R-CMD-check.yaml) [![Codecov test coverage](https://codecov.io/gh/sjevelazco/adm/graph/badge.svg?token=cKRmbNhn0A)](https://app.codecov.io/gh/sjevelazco/adm) [![](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) [![DOI](https://img.shields.io/badge/DOI-10.1111%2F2041--210X.70074-blue)](https://doi.org/10.1111/2041-210X.70074) [![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/adm)](https://CRAN.R-project.org/package=adm)
+
 
 ------------------------------------------------------------------------
 
@@ -115,6 +116,12 @@ Extra functions to support the modeling workflow, including data handling, trans
 -   `select_arch_list()` Select architectures for Convolutional Neural Network or Deep Neural Network
 
 ### Installation
+
+* *adm* is now on [**CRAN**](https://cran.r-project.org/web/packages/adm/index.html). 
+
+``` r
+install.packages("adm")
+```
 
 You can install the development version of ***adm*** from [github](https://github.com/sjevelazco/adm)
 
