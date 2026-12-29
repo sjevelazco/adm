@@ -117,7 +117,7 @@ Extra functions to support the modeling workflow, including data handling, trans
 
 ### Installation
 
-* *adm* is now on [**CRAN**](https://cran.r-project.org/web/packages/adm/index.html). 
+* *adm* is now on [**CRAN**](https://CRAN.R-project.org/package=adm). 
 
 ``` r
 install.packages("adm")
